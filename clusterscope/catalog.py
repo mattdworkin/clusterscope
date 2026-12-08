@@ -21,3 +21,4 @@ MAX_WORKLOAD_SECONDS = 60 * 60
 MAX_CONNECTIONS = 1000
 MAX_NODES = 32
 MAX_SCRATCH_MB = 1024
+ENGINES = ("auto", "ysql", "tcp-probe", "simulate")

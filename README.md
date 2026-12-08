@@ -5,8 +5,8 @@ YugabyteDB labs. One scenario file drives a whole experiment (validate, baseline
 recover, analyze) and leaves a portable evidence bundle with an offline HTML report and a
 rule-based diagnosis.
 
-> **v1 does not run SQL.** Its database workload is a *simulation*, or, when attached to a
-> cluster, real *TCP connect timing only*. Every bundle says which. See [Limits](#limits).
+> **Every bundle says what ran:** real PostgreSQL/YSQL statements, TCP connect timing only,
+> or a simulation. Simulated and TCP-only data are never labelled as SQL. See [Limits](#limits).
 
 ## Quickstart
 
@@ -22,6 +22,13 @@ python3 -m clusterscope run examples/memory-pressure.yaml --i-understand-this-is
 
 # About 12 s. No fault, so no flag.
 python3 -m clusterscope run examples/connection-churn.yaml
+
+# Real SQL against a lab database (password only from the environment):
+CLUSTERSCOPE_PG_PASSWORD=... python3 -m clusterscope run examples/real-ysql.yaml
+
+# DBeaver connection profiles (passwords are never imported or exported):
+python3 -m clusterscope profiles import ~/.local/share/DBeaverData/workspace6/General/.dbeaver/data-sources.json
+python3 -m clusterscope profiles export profiles/lab.json /tmp/data-sources.json
 
 python3 -m clusterscope verify  bundles/<run>
 python3 -m clusterscope compare bundles/<reference> bundles/<candidate>
@@ -44,8 +51,14 @@ cluster:
   nodes: 3
   version: "2024.2"           # optional; must be quoted
   hosts: [10.0.0.1:5433]      # for local-lab and attach; never credentials
+  user: yugabyte              # real SQL user (or CLUSTERSCOPE_PG_USER / profile)
+  database: yugabyte          # optional
+  profile: profiles/lab.json  # optional connection profile; no passwords in it
+  allow_writes: true          # required for insert/update workloads
+  sslmode: prefer             # disable | prefer | require
 workload:
   type: ysql-insert           # see `catalog`
+  engine: auto                # auto | ysql | tcp-probe | simulate
   connections: 24
   duration: 10m               # whole run; whole seconds: 30s, 10m, 1m30s
   ramp: 30s                   # optional; excluded from results
@@ -75,9 +88,10 @@ Everything else is an error.
 | `cluster.mode` | What a run does |
 |---|---|
 | `simulate`, or any mode with `--simulate` | Simulated client and snapshots. **Faults are still real.** |
-| `local-lab` with `hosts` | TCP connect timing; host metrics count as evidence about the database |
-| `attach` with `hosts` | The same, but host metrics count only if every host is loopback |
-| `local-lab` or `attach` without reachable hosts | Refuses to run |
+| `local-lab` / `attach`, engine `ysql` or auto with a user/profile | Real SQL; host metrics count as database evidence only for local-lab or loopback attach |
+| `local-lab` / `attach`, engine `tcp-probe` | TCP connect timing only; thresholds stay inconclusive |
+| `local-lab` / `attach`, auto with hosts but no user | Refuses rather than silently downgrading to TCP |
+| no reachable SQL/TCP target | Refuses to run |
 
 ## Evidence bundle
 
@@ -89,7 +103,12 @@ fault.json        what the fault did, and whether it was cleaned up
 client/           latency.csv, latency.json, summary.json, histogram.json
 snapshots/        before/ during/ after/ cluster.json
 host/             metrics.json, metrics.csv, optional wait-channels.json
+evidence/         evidence.sqlite, CSV tables, DBEAVER.md, queries.sql
 ```
+
+Open a copy of `evidence/evidence.sqlite` in DBeaver as a SQLite connection; see
+`evidence/DBEAVER.md` in the bundle. Tables cover the run, phases, per-second samples,
+thresholds, diagnosis, snapshots and host metrics.
 
 Checksums detect accidental or casual changes. The manifest is not signed, so they do not
 prove who wrote it.
@@ -115,6 +134,9 @@ the pipeline; it is not a finding.
 - `node-stop` runs only your commands, without a shell. Without commands it records "not
   executed". If the start command fails, the run says so and exits 1.
 - Command text and output are never stored, and hosts with embedded credentials are rejected.
+- Database passwords come only from `CLUSTERSCOPE_PG_PASSWORD`; profiles, scenarios, bundles,
+  reports and logs never store them. Write workloads require `cluster.allow_writes: true` and
+  use only the `clusterscope_probe` table.
 
 `kill -9` on ClusterScope itself still ends the memory and storage faults, but **a node
 stopped by `node-stop` stays stopped**.
@@ -125,7 +147,8 @@ stopped by `node-stop` stays stopped**.
 |---|---|---|
 | `scenario`, `miniyaml`, `catalog` | Scenario parsing, validation, caps | vagrant-yugabyte (declared labs) |
 | `orchestrator` | Lifecycle, signals, sealing | |
-| `workload` | Simulated and TCP probe engines | ysql-bench, ybio, connection-profiler |
+| `workload`, `pgwire` | Simulated, TCP probe and real SQL engines | ysql-bench, ybio, connection-profiler |
+| `evidence`, `profiles` | SQLite/CSV evidence and DBeaver profile exchange | |
 | `faults`, `fault_worker` | Fault injection | eatmemory-rust, benchmark (storage sync) |
 | `collectors` | Host metrics, wait channels | nodetop, dsar, ybstacksampler, linux_perf_probe_tserver |
 | `snapshots` | Cluster state before, during, after | yb_stats, ybtop, yb_overview |
@@ -133,8 +156,15 @@ stopped by `node-stop` stays stopped**.
 
 ## Limits
 
-- **No YSQL driver.** Workload types select a simulation profile; nothing sends SQL. The model
-  is illustrative and not calibrated against a real cluster.
+- **Built-in SQL client, not psycopg/JDBC.** The stdlib wire client supports trust, cleartext,
+  MD5 and SCRAM-SHA-256 auth, optional TLS (`prefer`/`require`, without certificate verification),
+  and the simple query protocol. It does not support prepared statements, COPY, binary results,
+  channel binding or GSSAPI. The simulation model is illustrative and not calibrated.
+- **DBeaver is an interoperability target, not a dependency.** Profile import/export covers the
+  verified `data-sources.json` subset for PostgreSQL/YugabyteDB and omits passwords. A DBeaver
+  plugin is deferred until ClusterScope has real users; see `docs/roadmap.md`.
+- **JDBC sidecar is design-only.** It is gated on real multi-database/JDBC-specific demand;
+  see `docs/jdbc-sidecar.md`.
 - **No lab provisioning.** `local-lab` expects a cluster that is already running.
 - **Faults act on the ClusterScope host.** `target_node` is a label, except for whatever your
   own `node-stop` commands do.

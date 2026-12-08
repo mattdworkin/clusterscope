@@ -11,7 +11,7 @@ Every signal names the bundle file and JSON pointer its value came from.
 """
 
 from .catalog import WRITE_WORKLOADS
-from .workload import SIMULATED, TCP_PROBE
+from .workload import SIMULATED, TCP_PROBE, YSQL
 
 DEGRADED_RATIO = 1.5
 RECOVERED_RATIO = 1.25
@@ -22,10 +22,13 @@ SIMULATED_NOTICE = ("SIMULATED DATA: client latency and cluster snapshots come f
                     "not from a database. They say nothing about any real cluster.")
 PROBE_NOTICE = ("TCP PROBE ONLY: latencies are real TCP connect times. No SQL was executed, "
                 "so this is not a database workload result.")
+YSQL_NOTICE = ("REAL SQL: latencies and errors come from PostgreSQL/YSQL statements "
+              "executed by the built-in wire-protocol client. Snapshots and host metrics may still "
+              "be unavailable or describe only the ClusterScope host.")
 
 
 def notice(source):
-    return {SIMULATED: SIMULATED_NOTICE, TCP_PROBE: PROBE_NOTICE}[source]
+    return {SIMULATED: SIMULATED_NOTICE, TCP_PROBE: PROBE_NOTICE, YSQL: YSQL_NOTICE}[source]
 
 
 def ref(file, pointer, value):

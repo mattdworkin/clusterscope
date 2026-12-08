@@ -149,7 +149,7 @@ class FaultRuns(TempCase):
         self.assertTrue(runner.cleaned_up)
         for file in path.rglob("*"):
             if file.is_file():
-                self.assertNotIn("s3cret", file.read_text(), file)
+                self.assertNotIn(b"s3cret", file.read_bytes(), file)
 
     def test_failed_restart_is_reported(self):
         runner, path = self.run_spec(workload=SHORT, fault={
@@ -227,7 +227,8 @@ class AttachRuns(TempCase):
         with socket.socket() as unused:
             unused.bind(("127.0.0.1", 0))  # bound but not listening
             host = f"127.0.0.1:{unused.getsockname()[1]}"
-            runner = Orchestrator(spec(cluster={"mode": "attach", "hosts": [host]}, fault=None),
+            runner = Orchestrator(spec(cluster={"mode": "attach", "hosts": [host]},
+                                       workload={"engine": "tcp-probe"}, fault=None),
                                   self.out, log=quiet)
             with self.assertRaisesRegex(RunError, "nothing was run"):
                 runner.run()
@@ -237,7 +238,7 @@ class AttachRuns(TempCase):
         with socket.create_server(("127.0.0.1", 0), backlog=512) as server:
             _, path = self.run_spec(
                 cluster={"mode": "attach", "hosts": [f"127.0.0.1:{server.getsockname()[1]}"]},
-                workload={"duration": "3s", "ramp": 0}, fault=None)
+                workload={"duration": "3s", "ramp": 0, "engine": "tcp-probe"}, fault=None)
         manifest, analysis = read(path, "manifest.json"), read(path, "analysis.json")
         self.assertFalse(manifest["simulated"])
         self.assertEqual(manifest["data_source"], "tcp-probe")

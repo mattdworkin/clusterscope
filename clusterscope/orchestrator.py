@@ -1,13 +1,14 @@
 """Run lifecycle: validate -> baseline -> perturb -> recover -> analyze -> seal."""
 
 import ipaddress
+import os
 import platform
 import signal
 import threading
 import time
 
-from . import __version__, analyzer, bundle, collectors, faults, report, scenario as scenarios, \
-    snapshots, workload
+from . import __version__, analyzer, bundle, collectors, evidence, faults, profiles, report, \
+    scenario as scenarios, snapshots, workload
 
 
 class RunError(RuntimeError):
@@ -15,8 +16,11 @@ class RunError(RuntimeError):
 
 
 class Orchestrator:
-    def __init__(self, scenario, out, acknowledged=False, simulate=False, log=print):
+    def __init__(self, scenario, out, acknowledged=False, simulate=False, log=print,
+                 profile_path=None, environ=None):
         self.scenario, self.out, self.log = scenario, out, log
+        self.profile_path = profile_path
+        self.environ = environ
         self.simulate = simulate or scenario["cluster"]["mode"] == "simulate"
         if scenario["fault"] and not acknowledged:
             raise RunError(f"fault {scenario['fault']['type']!r} is destructive; "
@@ -69,10 +73,32 @@ class Orchestrator:
     def _engine(self):
         if self.simulate:
             return workload.SimulatedEngine(self.scenario)
-        mode = self.scenario["cluster"]["mode"]
-        if not self.scenario["cluster"]["hosts"]:
-            raise RunError(f"cluster.mode is {mode} but cluster.hosts is empty, and v1 has no "
-                           "YSQL driver; declare hosts for TCP probing or pass --simulate")
+        requested = self.scenario["workload"].get("engine", "auto")
+        cluster = self.scenario["cluster"]
+        profile_path = self.profile_path or cluster.get("profile")
+        wants_sql = requested == "ysql" or (requested == "auto" and (
+            profile_path or cluster.get("user")
+            or (os.environ if self.environ is None else self.environ).get(
+                "CLUSTERSCOPE_PG_USER")))
+        if wants_sql:
+            try:
+                profile = profiles.load(profile_path) if profile_path else None
+                engine = workload.YsqlEngine(self.scenario, profile=profile,
+                                             environ=self.environ)
+                engine.prepare()
+            except (profiles.ProfileError, ValueError, workload.PgError) as exc:
+                raise RunError(str(exc)) from None
+            return engine
+        if requested == "auto" and cluster.get("hosts"):
+            # Hosts alone do not say who to log in as; refuse rather than
+            # silently downgrading a database workload to TCP timings.
+            raise RunError("cluster.hosts is set but no SQL user is configured; set "
+                           "CLUSTERSCOPE_PG_USER or cluster.user for real SQL, or "
+                           "workload.engine: tcp-probe for TCP connect timing only")
+        mode = cluster["mode"]
+        if not cluster["hosts"]:
+            raise RunError(f"cluster.mode is {mode} but cluster.hosts is empty; declare hosts "
+                           "and a user for real SQL, or pass --simulate")
         engine = workload.TcpProbeEngine(self.scenario)
         if not engine.reachable():
             engine.close()
@@ -168,7 +194,11 @@ class Orchestrator:
             except ValueError:
                 return host == "localhost"
 
-        return all(loopback(scenarios.parse_host(h)[0]) for h in self.scenario["cluster"]["hosts"])
+        hosts = self.scenario["cluster"]["hosts"]
+        if not hosts and getattr(self.engine, "targets", None):
+            hosts = [host for host, _port in self.engine.targets]
+            return all(loopback(host) for host in hosts)
+        return bool(hosts) and all(loopback(scenarios.parse_host(h)[0]) for h in hosts)
 
     def _evidence(self):
         return {
@@ -235,9 +265,11 @@ class Orchestrator:
                          "platform": f"{platform.system()} {platform.machine()}",
                          "cluster_declared": self.scenario["cluster"]["version"]},
             "scenario": scenarios.redacted(self.scenario),
+            "connection": getattr(self.engine, "target_summary", None),
             "started_at": self.started_at, "ended_at": bundle.utc_now(),
             "phases": self.timeline, "fault": data["fault"],
         }
         out.write_text("report.html", report.render(manifest, analysis, data, host))
+        manifest["evidence"] = evidence.export_evidence(out, manifest, analysis, data, host)
         out.seal(manifest)
         return out.path

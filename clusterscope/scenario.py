@@ -5,6 +5,7 @@ import re
 import shlex
 
 from . import catalog, miniyaml
+from .pgwire import SSLMODES
 
 MODES = ("local-lab", "attach", "simulate")
 SNAPSHOT_PHASES = ["before", "during", "after"]
@@ -12,8 +13,9 @@ HOST_GROUPS = ["cpu", "memory", "disk", "pressure"]
 DEFAULT_YSQL_PORT = 5433
 
 _SECTIONS = {
-    "cluster": {"mode", "nodes", "version", "hosts"},
-    "workload": {"type", "connections", "duration", "ramp", "seed"},
+    "cluster": {"mode", "nodes", "version", "hosts", "user", "database", "profile",
+                "allow_writes", "sslmode"},
+    "workload": {"type", "engine", "connections", "duration", "ramp", "seed"},
     "fault": {"type", "target_node", "allocate_percent", "max_mb", "size_mb",
               "start_after", "duration", "stop_command", "start_command"},
     "capture": {"snapshots", "host_metrics", "stack_sampling"},
@@ -175,6 +177,12 @@ def validate(raw):
     total = result["workload"]["duration"]
     if total is not None and result["workload"]["ramp"] >= total:
         check.error("workload.ramp", "must be shorter than workload.duration")
+    engine, mode = result["workload"]["engine"], result["cluster"]["mode"]
+    if engine in ("ysql", "tcp-probe") and mode == "simulate":
+        check.error("workload.engine", f"{engine} requires cluster.mode local-lab or attach")
+    if engine == "simulate" and mode != "simulate":
+        check.error("workload.engine", "simulate requires cluster.mode simulate; "
+                                       "use --simulate for a one-off override")
     if raw.get("fault") is not None:
         result["fault"] = _fault(check, sections["fault"], result)
     if check.errors:
@@ -200,17 +208,42 @@ def _cluster(check, data):
         check.error("cluster.version", 'must be a quoted string, such as "2.20"')
     elif version and not re.fullmatch(r"[\w.+-]{1,64}", version):
         check.error("cluster.version", "contains unexpected characters")
+    text = {}
+    for key in ("user", "database", "profile"):
+        value = data.get(key)
+        if value is not None and not (isinstance(value, str) and value.strip()
+                                      and not re.search(r"[\x00-\x1f\x7f]", value)):
+            check.error(f"cluster.{key}", "expected a non-empty string")
+            value = None
+        text[key] = value.strip() if isinstance(value, str) else None
+    allow_writes = data.get("allow_writes", False)
+    if not isinstance(allow_writes, bool):
+        check.error("cluster.allow_writes", "expected true or false")
+        allow_writes = False
+    sslmode = data.get("sslmode", "prefer")
+    if sslmode not in SSLMODES:
+        check.error("cluster.sslmode", f"expected one of: {', '.join(SSLMODES)}")
+        sslmode = "prefer"
     return {
         "mode": check.choice("cluster", data, "mode", MODES),
         "nodes": check.number("cluster", data, "nodes", 1, catalog.MAX_NODES, required=True),
         "version": version,
         "hosts": hosts,
+        **text,
+        "allow_writes": allow_writes,
+        "sslmode": sslmode,
     }
 
 
 def _workload(check, data):
+    engine = data.get("engine", "auto")
+    if engine not in catalog.ENGINES:
+        check.error("workload.engine",
+                    f"unknown value {engine!r}; expected one of: {', '.join(catalog.ENGINES)}")
+        engine = "auto"
     return {
         "type": check.choice("workload", data, "type", catalog.WORKLOADS),
+        "engine": engine,
         "connections": check.number("workload", data, "connections", 1,
                                     catalog.MAX_CONNECTIONS, required=True),
         "duration": check.duration("workload", data, "duration", 3, catalog.MAX_WORKLOAD_SECONDS),
@@ -289,7 +322,12 @@ def load(path):
     except (OSError, UnicodeDecodeError) as exc:
         raise ScenarioError([f"cannot read {path}: {exc}"]) from None
     try:
-        return validate(miniyaml.loads(text))
+        spec = validate(miniyaml.loads(text))
+        profile = spec["cluster"].get("profile")
+        if profile and not profile.startswith("/"):
+            from pathlib import Path
+            spec["cluster"]["profile"] = str(Path(path).parent / profile)
+        return spec
     except miniyaml.YamlError as exc:
         raise ScenarioError([f"YAML: {exc}"]) from None
 

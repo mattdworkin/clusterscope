@@ -225,11 +225,13 @@ def _fault(record):
 
 def render(manifest, analysis, data, host):
     simulated = manifest["simulated"]
-    word = "SIMULATED" if simulated else "measured TCP connects, not SQL"
-    noun = "Client" if simulated else "TCP connect"
+    source = manifest.get("data_source")
+    word = ("SIMULATED" if simulated else "real SQL" if source == "ysql"
+            else "measured TCP connects, not SQL")
+    noun = "Client" if simulated else "SQL" if source == "ysql" else "TCP connect"
     overall, recovery = analysis["metrics"]["overall"] or {}, analysis["metrics"]["recovery"]
     charts, chart_html = _build_charts(data, host, word, noun)
-    metrics = "simulated" if simulated else "TCP probe"
+    metrics = "simulated" if simulated else "real SQL" if source == "ysql" else "TCP probe"
     thresholds = _table(
         ["Threshold", "Limit", f"Actual ({metrics})", "Result", "Note"],
         [[escape(c["name"]), _num(c["limit"]), _num(c["actual"]), _badge(c["status"]),
@@ -280,7 +282,11 @@ def render(manifest, analysis, data, host):
 <h2>Fault</h2>{_fault(manifest["fault"])}
 <h2>Cluster snapshots{" (SIMULATED)" if simulated else ""}</h2>{_snapshots(data)}
 <h2>Lifecycle</h2>{timeline}
-<h2>Data</h2><details><summary>Per-second client samples ({escape(word)})</summary>{raw}</details>
+<h2>Data</h2><p><a href="evidence/evidence.sqlite">evidence/evidence.sqlite</a> ·
+<a href="evidence/DBEAVER.md">DBeaver instructions</a> ·
+<a href="evidence/queries.sql">example SQL</a> ·
+<a href="manifest.json">manifest.json</a></p>
+<details><summary>Per-second client samples ({escape(word)})</summary>{raw}</details>
 <script type="application/json" id="run-data">{embedded}</script>
 <script>{_JS}</script>
 </body></html>

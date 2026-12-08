@@ -1,0 +1,25 @@
+# Real SQL example. Start a PostgreSQL/YugabyteDB lab first, then:
+#   CLUSTERSCOPE_PG_PASSWORD=... python3 -m clusterscope run examples/real-ysql.yaml
+# The password is read only from the environment and is never stored.
+scenario: real-ysql
+cluster:
+  mode: local-lab
+  nodes: 1
+  hosts: [127.0.0.1:5433]
+  user: yugabyte
+  database: yugabyte
+  allow_writes: true
+  sslmode: prefer
+workload:
+  type: ysql-point-select
+  engine: ysql
+  connections: 8
+  duration: 12s
+  ramp: 2s
+capture:
+  snapshots: [before, during, after]
+  host_metrics: true
+  stack_sampling: false
+thresholds:
+  p99_latency_ms: 50
+  error_rate_percent: 1.0

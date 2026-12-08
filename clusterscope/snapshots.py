@@ -58,5 +58,5 @@ def capture(scenario, engine, when):
             snapshot.update(status="ok", source="yb-master /api/v1/tablet-servers", nodes=nodes)
             break
     snapshot["notes"].append("Node CPU, memory, fsync, session and statement data need a "
-                             "database driver or node agent, which v1 does not have.")
+                             "a node agent or database-specific snapshot collector.")
     return snapshot

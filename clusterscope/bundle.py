@@ -52,10 +52,19 @@ class Bundle:
     def write_csv(self, relative, rows):
         if not rows:
             return
+        fields = []
+        for row in rows:
+            for key in row:
+                if key not in fields:
+                    fields.append(key)
         out = io.StringIO()
-        writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator="\n")
+        writer = csv.DictWriter(out, fieldnames=fields, lineterminator="\n",
+                                extrasaction="ignore")
         writer.writeheader()
-        writer.writerows(rows)
+        for row in rows:
+            writer.writerow({key: json.dumps(value, sort_keys=True)
+                             if isinstance(value, (dict, list)) else value
+                             for key, value in row.items()})
         self.write_text(relative, out.getvalue())
 
     def seal(self, manifest):
