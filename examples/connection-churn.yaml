@@ -1,0 +1,19 @@
+# Takes about 12 seconds. SIMULATED workload and no fault, so no lab flag is needed.
+#   python3 -m clusterscope run examples/connection-churn.yaml
+scenario: connection-churn
+cluster:
+  mode: simulate
+  nodes: 3
+  version: "2024.2"
+workload:
+  type: connection-churn
+  connections: 32
+  duration: 12s
+  ramp: 2s
+capture:
+  snapshots: [before, during, after]
+  host_metrics: true
+  stack_sampling: false
+thresholds:
+  p99_latency_ms: 80
+  error_rate_percent: 1.0

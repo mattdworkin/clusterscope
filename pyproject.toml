@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clusterscope"
+description = "Flight recorder and experiment runner for distributed SQL clusters"
+requires-python = ">=3.11"
+dependencies = []
+dynamic = ["version"]
+
+[project.scripts]
+clusterscope = "clusterscope.cli:main"
+
+[tool.setuptools]
+packages = ["clusterscope"]
+
+[tool.setuptools.dynamic]
+version = { attr = "clusterscope.__version__" }

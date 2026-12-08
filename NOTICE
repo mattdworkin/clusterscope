@@ -1,0 +1,21 @@
+ClusterScope
+
+Inspired by the public YugabyteDB tooling of Frits Hoogland:
+https://github.com/fritshoogland-yugabyte
+
+No upstream code was copied. ClusterScope is a clean-room implementation of
+general ideas.
+
+License audit summary of the inspiring repositories (as supplied with the
+project brief):
+
+  Apache-2.0:
+    yb_stats
+
+  No LICENSE file found, so the code must not be copied:
+    vagrant-yugabyte, ysql-bench, ybio, connection-profiler, eatmemory-rust,
+    benchmark, nodetop, dsar, ybtop, yb_overview, ybstacksampler,
+    linux_perf_probe_tserver
+
+ClusterScope is not affiliated with or endorsed by Frits Hoogland or Yugabyte.
+YugabyteDB is a trademark of its owner.

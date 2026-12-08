@@ -1,0 +1,93 @@
+"""Evidence bundle: a directory sealed by a manifest of SHA-256 checksums."""
+
+import csv
+import hashlib
+import io
+import json
+import os
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+
+MANIFEST = "manifest.json"
+
+
+def utc_now():
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+
+def sha256(path):
+    with open(path, "rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+class Bundle:
+    def __init__(self, out, name):
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        base, suffix = Path(out) / f"{name}-{stamp}", 1
+        self.path = base
+        while True:
+            try:
+                self.path.mkdir(parents=True)
+                break
+            except FileExistsError:
+                if not self.path.is_dir():
+                    raise
+                suffix += 1
+                self.path = base.with_name(f"{base.name}-{suffix}")
+        self.run_id = self.path.name
+        self.tmp = (self.path / "tmp").resolve()
+
+    def write_text(self, relative, text):
+        target = self.path / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        temporary = target.with_name(target.name + ".partial")
+        with open(temporary, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        os.replace(temporary, target)
+
+    def write_json(self, relative, data):
+        self.write_text(relative, json.dumps(data, indent=2, allow_nan=False) + "\n")
+
+    def write_csv(self, relative, rows):
+        if not rows:
+            return
+        out = io.StringIO()
+        writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+        self.write_text(relative, out.getvalue())
+
+    def seal(self, manifest):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+        manifest["checksums"] = {name: sha256(self.path / name) for name in _files(self.path)}
+        self.write_json(MANIFEST, manifest)
+
+
+def _files(root):
+    return sorted(p.relative_to(root).as_posix() for p in root.rglob("*")
+                  if p.is_file() and p.relative_to(root).as_posix() != MANIFEST)
+
+
+def read_manifest(path):
+    return json.loads((Path(path) / MANIFEST).read_text(encoding="utf-8"))
+
+
+def verify(path):
+    """Return a list of integrity problems; an empty list means intact."""
+    root = Path(path)
+    try:
+        expected = read_manifest(root)["checksums"]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return [f"{MANIFEST} is missing or unreadable ({type(exc).__name__})"]
+    if not isinstance(expected, dict):
+        return [f"{MANIFEST} has no checksum map"]
+    present, problems = set(_files(root)), []
+    # Only names found by listing the bundle are opened, so "../x" cannot escape it.
+    for name, digest in expected.items():
+        if name not in present:
+            problems.append(f"missing file: {name}")
+        elif sha256(root / name) != digest:
+            problems.append(f"checksum mismatch: {name}")
+    problems += [f"file not in manifest: {name}" for name in sorted(present - set(expected))]
+    return problems

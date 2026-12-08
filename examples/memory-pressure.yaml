@@ -1,0 +1,27 @@
+# Takes about 26 seconds. The workload is SIMULATED; the memory fault is real but
+# limited to 128 MB on this machine by max_mb.
+#   python3 -m clusterscope run examples/memory-pressure.yaml --i-understand-this-is-a-lab
+scenario: memory-pressure
+cluster:
+  mode: simulate            # local-lab | attach | simulate
+  nodes: 3
+  version: "2024.2"         # quoted, so that it stays a string
+workload:
+  type: ysql-insert
+  connections: 24
+  duration: 26s
+  ramp: 2s
+fault:
+  type: memory-pressure
+  target_node: 2
+  allocate_percent: 60      # of available memory; hard cap 80
+  max_mb: 128               # optional absolute limit
+  start_after: 8s
+  duration: 8s
+capture:
+  snapshots: [before, during, after]
+  host_metrics: true
+  stack_sampling: false
+thresholds:
+  p99_latency_ms: 25
+  error_rate_percent: 1.0
