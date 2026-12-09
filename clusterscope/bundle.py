@@ -52,11 +52,9 @@ class Bundle:
     def write_csv(self, relative, rows):
         if not rows:
             return
-        fields = []
-        for row in rows:
-            for key in row:
-                if key not in fields:
-                    fields.append(key)
+        # First-seen field order, without rescanning the list per row
+        # (latency.csv can hold one row per sample).
+        fields = list(dict.fromkeys(key for row in rows for key in row))
         out = io.StringIO()
         writer = csv.DictWriter(out, fieldnames=fields, lineterminator="\n",
                                 extrasaction="ignore")
