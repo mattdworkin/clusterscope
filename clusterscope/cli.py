@@ -72,6 +72,14 @@ def _validate(args):
         engine = spec["workload"].get("engine", "auto")
         if engine == "ysql" or spec["cluster"].get("user") or spec["cluster"].get("profile"):
             print("note: run will execute real SQL (password from CLUSTERSCOPE_PG_PASSWORD)")
+            sslmode = spec["cluster"]["sslmode"]
+            if sslmode in ("verify-ca", "verify-full"):
+                source = spec["cluster"]["sslrootcert"] or "the system trust store"
+                print(f"note: TLS is required and the server certificate is checked "
+                      f"against {source} ({sslmode})")
+            else:
+                print(f"note: the server certificate is not verified (sslmode {sslmode}); "
+                      "use verify-full with sslrootcert to verify it")
         elif engine == "tcp-probe":
             print("note: run will time TCP connects only; no SQL will be executed")
         elif spec["cluster"]["hosts"]:

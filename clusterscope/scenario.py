@@ -3,9 +3,10 @@
 import copy
 import re
 import shlex
+from pathlib import Path
 
 from . import catalog, miniyaml
-from .pgwire import SSLMODES
+from .pgwire import SSLMODES, VERIFY_MODES
 
 MODES = ("local-lab", "attach", "simulate")
 SNAPSHOT_PHASES = ["before", "during", "after"]
@@ -14,7 +15,7 @@ DEFAULT_YSQL_PORT = 5433
 
 _SECTIONS = {
     "cluster": {"mode", "nodes", "version", "hosts", "user", "database", "profile",
-                "allow_writes", "sslmode"},
+                "allow_writes", "sslmode", "sslrootcert"},
     "workload": {"type", "engine", "connections", "duration", "ramp", "seed"},
     "fault": {"type", "target_node", "allocate_percent", "max_mb", "size_mb",
               "start_after", "duration", "stop_command", "start_command"},
@@ -209,7 +210,7 @@ def _cluster(check, data):
     elif version and not re.fullmatch(r"[\w.+-]{1,64}", version):
         check.error("cluster.version", "contains unexpected characters")
     text = {}
-    for key in ("user", "database", "profile"):
+    for key in ("user", "database", "profile", "sslrootcert"):
         value = data.get(key)
         if value is not None and not (isinstance(value, str) and value.strip()
                                       and not re.search(r"[\x00-\x1f\x7f]", value)):
@@ -224,6 +225,9 @@ def _cluster(check, data):
     if sslmode not in SSLMODES:
         check.error("cluster.sslmode", f"expected one of: {', '.join(SSLMODES)}")
         sslmode = "prefer"
+    if text["sslrootcert"] and sslmode not in VERIFY_MODES:
+        # libpq would quietly verify anyway; say what is meant instead.
+        check.error("cluster.sslrootcert", "needs sslmode verify-ca or verify-full")
     return {
         "mode": check.choice("cluster", data, "mode", MODES),
         "nodes": check.number("cluster", data, "nodes", 1, catalog.MAX_NODES, required=True),
@@ -323,10 +327,15 @@ def load(path):
         raise ScenarioError([f"cannot read {path}: {exc}"]) from None
     try:
         spec = validate(miniyaml.loads(text))
-        profile = spec["cluster"].get("profile")
-        if profile and not profile.startswith("/"):
-            from pathlib import Path
-            spec["cluster"]["profile"] = str(Path(path).parent / profile)
+        for key in ("profile", "sslrootcert"):  # relative to the scenario file
+            value = spec["cluster"].get(key)
+            if value and not Path(value).expanduser().is_absolute():
+                spec["cluster"][key] = str(Path(path).parent / value)
+            elif value:
+                spec["cluster"][key] = str(Path(value).expanduser())
+        rootcert = spec["cluster"].get("sslrootcert")
+        if rootcert and not Path(rootcert).is_file():
+            raise ScenarioError([f"cluster.sslrootcert: {rootcert} is not a file"])
         return spec
     except miniyaml.YamlError as exc:
         raise ScenarioError([f"YAML: {exc}"]) from None

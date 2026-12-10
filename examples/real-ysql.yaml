@@ -9,7 +9,7 @@ cluster:
   user: yugabyte
   database: yugabyte
   allow_writes: true
-  sslmode: prefer
+  sslmode: prefer          # for a TLS cluster: verify-full, plus sslrootcert: path/to/ca.pem
 workload:
   type: ysql-point-select
   engine: ysql

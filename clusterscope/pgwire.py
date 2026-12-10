@@ -1,14 +1,19 @@
 """Minimal PostgreSQL wire protocol (v3) client, standard library only.
 
-Supported: trust, cleartext, MD5 and SCRAM-SHA-256 authentication, optional TLS,
-and the simple query protocol with text results. Not supported: prepared
-statements, COPY, binary results, channel binding, GSSAPI.
+Supported: trust, cleartext, MD5 and SCRAM-SHA-256 authentication, TLS with
+optional certificate verification, and the simple query protocol with text
+results. Not supported: prepared statements, COPY, binary results, channel
+binding, GSSAPI, client certificates.
 
-As with libpq, sslmode 'prefer' and 'require' encrypt but do not verify the
+sslmode follows libpq: 'prefer' and 'require' encrypt but do not verify the
 server's certificate, and 'prefer' accepts a server that declines TLS.
+'verify-ca' requires TLS and a certificate chain to a trusted CA; 'verify-full'
+also requires the certificate to match the host name. The trusted CAs come from
+sslrootcert (a PEM file) or, without it, the system trust store.
 """
 
 import base64
+import functools
 import hashlib
 import hmac
 import secrets
@@ -19,7 +24,8 @@ import struct
 import time
 import unicodedata
 
-SSLMODES = ("disable", "prefer", "require")
+SSLMODES = ("disable", "prefer", "require", "verify-ca", "verify-full")
+VERIFY_MODES = ("verify-ca", "verify-full")
 PROTOCOL_VERSION = 196608  # 3.0
 SSL_REQUEST = 80877103
 MAX_MESSAGE = 64 * 1024 * 1024
@@ -40,6 +46,45 @@ class PgError(Exception):
 
 class PgConnectionError(PgError):
     """The connection failed, timed out or broke the protocol; it is no longer usable."""
+
+
+@functools.lru_cache(maxsize=16)
+def tls_context(sslmode, sslrootcert=None):
+    """The client TLS context for an sslmode; shared, as contexts are thread-safe.
+
+    Raises ValueError if the CA file cannot be used, so that a run fails before it starts.
+    """
+    if sslmode not in SSLMODES or sslmode == "disable":
+        raise ValueError(f"no TLS context for sslmode {sslmode!r}")
+    if sslrootcert and sslmode not in VERIFY_MODES:
+        raise ValueError("sslrootcert needs sslmode verify-ca or verify-full")
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
+    if sslmode not in VERIFY_MODES:
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+        return context
+    context.check_hostname = sslmode == "verify-full"
+    context.verify_mode = ssl.CERT_REQUIRED
+    if sslrootcert:
+        try:
+            context.load_verify_locations(cafile=sslrootcert)
+        except FileNotFoundError:
+            raise ValueError(f"sslrootcert {sslrootcert} does not exist") from None
+        except (OSError, ssl.SSLError):
+            raise ValueError(f"sslrootcert {sslrootcert} is not a readable PEM "
+                             "certificate file") from None
+    else:
+        context.load_default_certs(ssl.Purpose.SERVER_AUTH)
+        if not context.get_ca_certs() and not _system_store_has_paths():
+            raise ValueError(f"sslmode {sslmode} needs sslrootcert, as this system "
+                             "has no CA trust store")
+    return context
+
+
+def _system_store_has_paths():
+    paths = ssl.get_default_verify_paths()
+    return any(path for path in (paths.cafile, paths.capath))
 
 
 class PgResult:
@@ -116,12 +161,17 @@ class PgConnection:
     """One session. Not thread-safe. Timeouts bound a whole connect or query."""
 
     def __init__(self, host, port, user, database=None, password=None, sslmode="prefer",
-                 connect_timeout=5.0, query_timeout=5.0):
+                 connect_timeout=5.0, query_timeout=5.0, sslrootcert=None,
+                 server_hostname=None):
+        """server_hostname is the name that verify-full checks, if host is an address
+        resolved from it; it defaults to host."""
         if sslmode not in SSLMODES:
             raise ValueError(f"sslmode must be one of: {', '.join(SSLMODES)}")
+        context = None if sslmode == "disable" else tls_context(sslmode, sslrootcert)
         self.user, self.query_timeout = user, query_timeout
         self.parameters, self.backend_key, self.notices = {}, None, []
         self.encrypted, self.closed, self.status = False, False, None
+        self.verified = False  # whether the server's certificate was verified
         self._password, self._scram = password, None
         self._buffer = bytearray()
         self._begin(connect_timeout)
@@ -132,8 +182,8 @@ class PgConnection:
             raise PgConnectionError(f"cannot connect: {exc.strerror or exc}") from None
         try:
             self.sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-            if sslmode != "disable":
-                self._negotiate_tls(sslmode)
+            if context:
+                self._negotiate_tls(sslmode, context, server_hostname or host)
             self._startup(database)
         except BaseException as exc:
             self._abandon()
@@ -213,22 +263,25 @@ class PgConnection:
 
     # Startup and authentication
 
-    def _negotiate_tls(self, sslmode):
+    def _negotiate_tls(self, sslmode, context, hostname):
         self._arm()
         self.sock.sendall(struct.pack("!II", 8, SSL_REQUEST))
         answer = self._recv(1)  # exactly one byte: anything more must arrive inside TLS
         if answer == b"S":
-            context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
-            context.check_hostname = False
-            context.verify_mode = ssl.CERT_NONE
             self._arm()
-            self.sock = context.wrap_socket(self.sock)
+            try:
+                self.sock = context.wrap_socket(
+                    self.sock, server_hostname=hostname if context.check_hostname else None)
+            except ssl.SSLCertVerificationError as exc:
+                raise PgConnectionError(f"sslmode is {sslmode}, and the server's certificate "
+                                        f"failed verification: {exc.verify_message}") from None
             self.encrypted = True
+            self.verified = context.verify_mode == ssl.CERT_REQUIRED
         elif answer != b"N":
             raise PgConnectionError("protocol error: unexpected answer to the TLS request; "
                                     "is this a PostgreSQL port?")
-        elif sslmode == "require":
-            raise PgConnectionError("sslmode is require, but the server does not offer TLS")
+        elif sslmode != "prefer":
+            raise PgConnectionError(f"sslmode is {sslmode}, but the server does not offer TLS")
 
     def _startup(self, database):
         options = {"user": self.user, "client_encoding": "UTF8", "application_name": "clusterscope"}

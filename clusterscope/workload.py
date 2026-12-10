@@ -15,7 +15,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from .catalog import WRITE_WORKLOADS
-from .pgwire import PgConnection, PgError
+from .pgwire import PgConnection, PgError, tls_context
 from .scenario import parse_host
 
 SIMULATED, TCP_PROBE, YSQL = "simulated", "tcp-probe", "ysql"
@@ -296,12 +296,18 @@ class YsqlEngine(_Engine):
                              "cluster.user, or a profile with a user")
         database = (environ.get("CLUSTERSCOPE_PG_DATABASE") or cluster.get("database")
                     or profile.get("database"))
+        sslmode, rootcert = cluster.get("sslmode", "prefer"), cluster.get("sslrootcert")
+        if sslmode != "disable":
+            tls_context(sslmode, rootcert)  # an unusable CA file fails here, before the run
         self.options = {"user": user, "database": database,
                         "password": environ.get("CLUSTERSCOPE_PG_PASSWORD"),
-                        "sslmode": cluster.get("sslmode", "prefer")}
+                        "sslmode": sslmode, "sslrootcert": rootcert}
+        # verify-full checks the declared name, also after targets are resolved to addresses.
+        self.names = {}
         self.target_summary = {"endpoints": [f"{h}:{p}" for h, p in self.targets],
                                "user": user, "database": database,
-                               "profile": profile.get("name"), "allow_writes": self.writes}
+                               "profile": profile.get("name"), "allow_writes": self.writes,
+                               "sslmode": sslmode, "sslrootcert": rootcert}
         self.probe_table = False
         self.lock, self.stop = threading.Lock(), threading.Event()
         self.threads, self.active, self.drained, self.crash = [], 0, None, None
@@ -322,6 +328,7 @@ class YsqlEngine(_Engine):
                     continue
                 # Resolve once, so DNS time is not counted as connect time.
                 self.targets[i] = (made.sock.getpeername()[0], port)
+                self.names[self.targets[i]] = host
                 if session is None:
                     session = made
                 else:
@@ -331,14 +338,16 @@ class YsqlEngine(_Engine):
                               + "; ".join(problems))
             self._set_up(session)
             self.database = {"server_version": session.parameters.get("server_version"),
-                             "tls": session.encrypted, "hosts_refused": problems}
+                             "tls": session.encrypted, "tls_verified": session.verified,
+                             "hosts_refused": problems}
             self.target_summary.update(statement=self.statement, **self.database)
         finally:
             if session:
                 session.close()
 
     def _connect(self, target):
-        return PgConnection(*target, **self.options, connect_timeout=self.TIMEOUT,
+        return PgConnection(*target, **self.options, server_hostname=self.names.get(target),
+                            connect_timeout=self.TIMEOUT,
                             query_timeout=self.TIMEOUT + 1)  # the server's own timeout goes first
 
     def _session(self, target):

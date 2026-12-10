@@ -1,5 +1,6 @@
 """Real-time runs: simulated workload, real (tiny) faults."""
 
+import io
 import json
 import os
 import shutil
@@ -257,6 +258,24 @@ class CliTests(unittest.TestCase):
             with self.subTest(argv), unittest.mock.patch("sys.stdout", devnull), \
                     unittest.mock.patch("sys.stderr", devnull):
                 self.assertEqual(cli.main(argv), code)
+
+    def test_validate_says_whether_the_certificate_is_verified(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "ca.pem").write_text("placeholder")
+            path = Path(tmp, "tls.yaml")
+            path.write_text("scenario: tls\ncluster:\n  mode: attach\n  nodes: 1\n"
+                            "  hosts: [db.example:5433]\n  user: alice\n"
+                            "  sslmode: verify-full\n  sslrootcert: ca.pem\n"
+                            "workload:\n  type: ysql-point-select\n  connections: 1\n"
+                            "  duration: 5s\n")
+            out = io.StringIO()
+            with unittest.mock.patch("sys.stdout", out):
+                self.assertEqual(cli.main(["validate", str(path)]), 0)
+            self.assertIn(f"checked against {Path(tmp, 'ca.pem')} (verify-full)", out.getvalue())
+            out = io.StringIO()
+            with unittest.mock.patch("sys.stdout", out):
+                cli.main(["validate", str(ROOT / "examples/real-ysql.yaml")])
+            self.assertIn("certificate is not verified (sslmode prefer)", out.getvalue())
 
 
 if __name__ == "__main__":

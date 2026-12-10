@@ -4,16 +4,21 @@ import base64
 import hashlib
 import hmac
 import os
+import shutil
 import socket
+import ssl
 import struct
+import subprocess
 import sys
+import tempfile
 import threading
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(__file__))
 from helpers import spec  # noqa: E402
 
-from clusterscope.pgwire import PgConnection, PgError  # noqa: E402
+from clusterscope.pgwire import PgConnection, PgConnectionError, PgError, tls_context  # noqa: E402
 from clusterscope.workload import YsqlEngine  # noqa: E402
 
 PASSWORD = "s3cret-pw"
@@ -30,8 +35,8 @@ def cstr(text):
 class MockPg:
     """Speaks enough protocol: one auth method, simple queries, canned rows."""
 
-    def __init__(self, auth="cleartext"):
-        self.auth = auth
+    def __init__(self, auth="cleartext", tls=None):
+        self.auth, self.tls = auth, tls  # tls: a server SSLContext, or None to decline
         self.server = socket.create_server(("127.0.0.1", 0))
         self.port = self.server.getsockname()[1]
         self.queries = []
@@ -68,8 +73,10 @@ class MockPg:
         try:
             length = struct.unpack("!I", self._read(conn, 4))[0]
             body = self._read(conn, length - 4)
-            if struct.unpack("!I", body[:4])[0] == 80877103:  # SSLRequest: decline
-                conn.sendall(b"N")
+            if struct.unpack("!I", body[:4])[0] == 80877103:  # SSLRequest
+                conn.sendall(b"S" if self.tls else b"N")
+                if self.tls:
+                    conn = self.tls.wrap_socket(conn, server_side=True)
                 length = struct.unpack("!I", self._read(conn, 4))[0]
                 self._read(conn, length - 4)
             if not self._auth(conn):
@@ -84,7 +91,7 @@ class MockPg:
                 sql = payload.rstrip(b"\0").decode()
                 self.queries.append(sql)
                 conn.sendall(self._reply(sql))
-        except (EOFError, OSError):
+        except (EOFError, OSError):  # ssl.SSLError included: the client refused us
             pass
         finally:
             conn.close()
@@ -222,6 +229,123 @@ class PgWireTests(unittest.TestCase):
                                  "user": "alice"},
                         workload={"type": "ysql-update"}, fault=None)
         with self.assertRaisesRegex(ValueError, "allow_writes"):
+            YsqlEngine(scenario, environ={})
+
+
+def _openssl(*args, cwd):
+    subprocess.run(["openssl", *args], cwd=cwd, check=True, capture_output=True, timeout=30)
+
+
+def make_certs(directory):
+    """A CA, a server certificate for DNS:localhost signed by it, and an unrelated CA."""
+    ec = ["-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1", "-nodes"]
+    for name in ("ca", "other-ca"):
+        _openssl("req", "-x509", *ec, "-keyout", f"{name}.key", "-out", f"{name}.pem",
+                 "-days", "2", "-subj", f"/CN=ClusterScope test {name}", cwd=directory)
+    _openssl("req", *ec, "-keyout", "server.key", "-out", "server.csr",
+             "-subj", "/CN=localhost", cwd=directory)
+    Path(directory, "ext.cnf").write_text("subjectAltName=DNS:localhost\n")
+    _openssl("x509", "-req", "-in", "server.csr", "-CA", "ca.pem", "-CAkey", "ca.key",
+             "-CAcreateserial", "-out", "server.pem", "-days", "2", "-extfile", "ext.cnf",
+             cwd=directory)
+
+
+@unittest.skipUnless(shutil.which("openssl"), "needs the openssl command to make test certificates")
+class TlsVerificationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.dir = Path(cls.tmp.name)
+        make_certs(cls.dir)
+        cls.ca, cls.other_ca = str(cls.dir / "ca.pem"), str(cls.dir / "other-ca.pem")
+        server = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        server.load_cert_chain(cls.dir / "server.pem", cls.dir / "server.key")
+        cls.server = server
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def mock(self, tls=True):
+        mock = MockPg("scram", tls=self.server if tls else None)
+        self.addCleanup(mock.close)
+        return mock
+
+    def connect(self, mock, host="127.0.0.1", **options):
+        conn = PgConnection(host, mock.port, "alice", password=PASSWORD, **options)
+        self.addCleanup(conn.close)
+        return conn
+
+    def test_verify_full_accepts_matching_name_and_ca(self):
+        mock = self.mock()
+        conn = self.connect(mock, sslmode="verify-full", sslrootcert=self.ca,
+                            server_hostname="localhost")
+        self.assertTrue(conn.encrypted)
+        self.assertTrue(conn.verified)
+        self.assertEqual(conn.query("SELECT 1").rows, [("1",)])
+
+    def test_verify_full_refuses_a_name_mismatch(self):
+        mock = self.mock()
+        with self.assertRaisesRegex(PgConnectionError, "verify-full.*failed verification"):
+            self.connect(mock, sslmode="verify-full", sslrootcert=self.ca)  # 127.0.0.1
+
+    def test_verify_ca_ignores_the_name(self):
+        mock = self.mock()
+        conn = self.connect(mock, sslmode="verify-ca", sslrootcert=self.ca)
+        self.assertTrue(conn.verified)
+
+    def test_unknown_ca_is_refused_before_the_password_is_sent(self):
+        mock = self.mock()
+        for mode in ("verify-ca", "verify-full"):
+            with self.assertRaisesRegex(PgConnectionError, "failed verification"):
+                self.connect(mock, sslmode=mode, sslrootcert=self.other_ca,
+                             server_hostname="localhost")
+        self.assertEqual(mock.queries, [])
+
+    def test_require_encrypts_without_verifying(self):
+        conn = self.connect(self.mock(), sslmode="require")
+        self.assertTrue(conn.encrypted)
+        self.assertFalse(conn.verified)
+
+    def test_verify_modes_refuse_a_server_without_tls(self):
+        mock = self.mock(tls=False)
+        with self.assertRaisesRegex(PgConnectionError, "verify-ca, but the server does not"):
+            self.connect(mock, sslmode="verify-ca", sslrootcert=self.ca)
+        self.assertFalse(self.connect(mock, sslmode="prefer").encrypted)
+
+    def test_unusable_ca_file_is_a_clear_error(self):
+        with self.assertRaisesRegex(ValueError, "does not exist"):
+            tls_context("verify-full", str(self.dir / "missing.pem"))
+        with self.assertRaisesRegex(ValueError, "not a readable PEM"):
+            tls_context("verify-full", str(self.dir / "ext.cnf"))
+        with self.assertRaisesRegex(ValueError, "needs sslmode verify"):
+            tls_context("require", self.ca)
+
+    def test_engine_verifies_the_declared_name_after_resolving_it(self):
+        mock = self.mock()
+        scenario = spec(cluster={"mode": "attach", "hosts": [f"localhost:{mock.port}"],
+                                 "user": "alice", "sslmode": "verify-full",
+                                 "sslrootcert": self.ca},
+                        workload={"type": "ysql-point-select", "connections": 2,
+                                  "duration": "3s", "ramp": 0}, fault=None)
+        engine = YsqlEngine(scenario, environ={"CLUSTERSCOPE_PG_PASSWORD": PASSWORD})
+        engine.prepare()
+        sample = engine.sample(0, "baseline", False)
+        engine.close()
+        # Workers connect to the resolved address but still check "localhost".
+        self.assertNotEqual(engine.targets[0][0], "localhost")
+        self.assertGreater(sample["attempts"], 0)
+        self.assertEqual(sample["errors"], 0)
+        summary = engine.target_summary
+        self.assertEqual((summary["sslmode"], summary["tls"], summary["tls_verified"]),
+                         ("verify-full", True, True))
+
+    def test_engine_refuses_an_unusable_ca_file_before_connecting(self):
+        scenario = spec(cluster={"mode": "attach", "hosts": ["127.0.0.1:1"], "user": "alice",
+                                 "sslmode": "verify-ca",
+                                 "sslrootcert": str(self.dir / "ext.cnf")},
+                        workload={"type": "ysql-point-select"}, fault=None)
+        with self.assertRaisesRegex(ValueError, "not a readable PEM"):
             YsqlEngine(scenario, environ={})
 
 

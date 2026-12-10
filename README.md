@@ -55,7 +55,8 @@ cluster:
   database: yugabyte          # optional
   profile: profiles/lab.json  # optional connection profile; no passwords in it
   allow_writes: true          # required for insert/update workloads
-  sslmode: prefer             # disable | prefer | require
+  sslmode: prefer             # disable | prefer | require | verify-ca | verify-full
+  sslrootcert: certs/ca.pem   # verify modes only: trusted CA(s), PEM; relative to this file
 workload:
   type: ysql-insert           # see `catalog`
   engine: auto                # auto | ysql | tcp-probe | simulate
@@ -134,6 +135,11 @@ the pipeline; it is not a finding.
 - `node-stop` runs only your commands, without a shell. Without commands it records "not
   executed". If the start command fails, the run says so and exits 1.
 - Command text and output are never stored, and hosts with embedded credentials are rejected.
+- TLS follows libpq's `sslmode`. `prefer` and `require` encrypt but do not check who the server
+  is. `verify-ca` checks the certificate chain against `sslrootcert` (or, without it, the system
+  trust store); `verify-full` also checks the host name, so use it before sending a password
+  over an untrusted network. Verification happens before authentication, and the manifest's
+  `connection` records `sslmode`, `tls` and `tls_verified`. `validate` says which applies.
 - Database passwords come only from `CLUSTERSCOPE_PG_PASSWORD`; profiles, scenarios, bundles,
   reports and logs never store them. Write workloads require `cluster.allow_writes: true` and
   use only the `clusterscope_probe` table.
@@ -157,9 +163,11 @@ stopped by `node-stop` stays stopped**.
 ## Limits
 
 - **Built-in SQL client, not psycopg/JDBC.** The stdlib wire client supports trust, cleartext,
-  MD5 and SCRAM-SHA-256 auth, optional TLS (`prefer`/`require`, without certificate verification),
-  and the simple query protocol. It does not support prepared statements, COPY, binary results,
-  channel binding or GSSAPI. The simulation model is illustrative and not calibrated.
+  MD5 and SCRAM-SHA-256 auth, TLS (`prefer`/`require` unverified, `verify-ca`/`verify-full`
+  verified), and the simple query protocol. It does not support prepared statements, COPY,
+  binary results, channel binding, GSSAPI, client certificates or certificate revocation lists.
+  TLS 1.2 is the minimum. DBeaver profile import does not carry SSL settings; set `sslmode` and
+  `sslrootcert` in the scenario. The simulation model is illustrative and not calibrated.
 - **DBeaver is an interoperability target, not a dependency.** Profile import/export covers the
   verified `data-sources.json` subset for PostgreSQL/YugabyteDB and omits passwords. A DBeaver
   plugin is deferred until ClusterScope has real users; see `docs/roadmap.md`.
