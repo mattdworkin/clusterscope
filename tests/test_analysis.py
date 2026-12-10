@@ -181,6 +181,9 @@ class ReportTests(unittest.TestCase):
         for text in ("SIMULATED DATA", "Verdict", "FAIL", "p99_latency_ms", "Memory pressure",
                      "fault window", "snapshots/during/cluster.json"):
             self.assertIn(text, html)
+        # Table headers are marked as column headers for assistive tech.
+        self.assertIn('<thead><tr><th scope="col">', html)
+        self.assertNotIn("<th>", html)
 
     def test_is_offline(self):
         self.assertIsNone(re.search(r"https?://|(src|href)=\"//|@import|url\(", self.render()))

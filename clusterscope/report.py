@@ -77,9 +77,12 @@ def _num(value, unit=""):
 
 
 def _table(headers, rows):
-    head = "".join(f"<th>{escape(h)}</th>" for h in headers)
+    # scope="col" + thead/tbody so assistive tech (and print) can tell the
+    # header row from data rows; the CSS styles th/td either way.
+    head = "".join(f'<th scope="col">{escape(h)}</th>' for h in headers)
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
-    return f'<div class="scroll"><table><tr>{head}</tr>{body}</table></div>'
+    return (f'<div class="scroll"><table><thead><tr>{head}</tr></thead>'
+            f"<tbody>{body}</tbody></table></div>")
 
 
 def _tile(label, value, note=""):
