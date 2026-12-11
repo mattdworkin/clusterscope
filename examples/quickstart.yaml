@@ -1,0 +1,28 @@
+# One-command quickstart: real SQL against a throwaway local PostgreSQL 16, no fault.
+#   make quickstart        (or: scripts/quickstart.sh)
+# It starts PostgreSQL on 127.0.0.1:5433 (Docker if available, else a local install), then:
+#   CLUSTERSCOPE_PG_PASSWORD=clusterscope-lab python3 -m clusterscope run examples/quickstart.yaml
+# This is PostgreSQL, not YugabyteDB: the YSQL engine speaks the PostgreSQL wire protocol, so
+# the same scenario runs unchanged against a YugabyteDB YSQL endpoint.
+scenario: quickstart
+cluster:
+  mode: local-lab
+  nodes: 1
+  hosts: [127.0.0.1:5433]
+  user: yugabyte
+  database: yugabyte
+  allow_writes: true        # writes only to the clusterscope_probe table
+  sslmode: prefer
+workload:
+  type: ysql-insert
+  engine: ysql
+  connections: 4
+  duration: 60s
+  ramp: 5s
+capture:
+  snapshots: [before, during, after]
+  host_metrics: true
+  stack_sampling: true      # kernel wait channels of local postgres processes
+thresholds:
+  p99_latency_ms: 50
+  error_rate_percent: 1.0

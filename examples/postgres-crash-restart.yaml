@@ -1,0 +1,39 @@
+# Real incident reproduction: the database crashes mid-workload and restarts with crash recovery.
+# REAL fault against the LOCAL lab from scripts/local-pg.sh (PostgreSQL, not YugabyteDB):
+#   make incident
+# or, from the repository root (the commands below are relative to it):
+#   scripts/local-pg.sh up
+#   CLUSTERSCOPE_PG_PASSWORD=clusterscope-lab \
+#     python3 -m clusterscope run examples/postgres-crash-restart.yaml --i-understand-this-is-a-lab
+# Write-up of a real run: docs/incidents/postgres-crash-restart.md
+scenario: postgres-crash-restart
+cluster:
+  mode: local-lab
+  nodes: 1
+  hosts: [127.0.0.1:5433]
+  user: yugabyte
+  database: yugabyte
+  allow_writes: true
+  sslmode: prefer
+workload:
+  type: ysql-insert
+  engine: ysql
+  connections: 4
+  duration: 90s
+  ramp: 5s
+fault:
+  type: node-stop
+  target_node: 1
+  start_after: 30s
+  duration: 15s
+  # pg_ctl -m immediate: postmaster SIGQUITs every backend, no checkpoint (a crash).
+  stop_command: "scripts/local-pg.sh crash"
+  # pg_ctl start -w: WAL crash recovery, then waits until connections are accepted.
+  start_command: "scripts/local-pg.sh start"
+capture:
+  snapshots: [before, during, after]
+  host_metrics: true
+  stack_sampling: true
+thresholds:
+  p99_latency_ms: 50
+  error_rate_percent: 1.0

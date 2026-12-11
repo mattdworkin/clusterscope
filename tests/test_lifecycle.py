@@ -131,6 +131,16 @@ class FaultRuns(TempCase):
         self.assertFalse((path / "tmp").exists())
         self.assertFalse(is_running(fault["worker_pid"]))
 
+    def test_client_errors_are_kept_in_the_bundle(self):
+        seen = [{"sqlstate": "57P03", "message": "the database system is starting up",
+                 "count": 7}]
+        with unittest.mock.patch("clusterscope.workload.SimulatedEngine.errors",
+                                 return_value=seen):
+            _, path = self.run_spec(workload={"duration": "3s", "ramp": 0}, fault=None)
+        self.assertEqual(read(path, "client/summary.json")["errors"], seen)
+        self.assertIn("57P03", (path / "report.html").read_text())
+        self.assertEqual(bundle.verify(path), [])
+
     def test_node_stop_without_command_is_not_pretended(self):
         _, path = self.run_spec(workload=SHORT, fault={**SHORT_FAULT, "type": "node-stop"})
         fault = read(path, "fault.json")

@@ -1,0 +1,11 @@
+{
+  "simulated": false,
+  "status": "ok",
+  "method": "kernel wait channels of local yb-tserver, yb-master and postgres threads",
+  "counts": {
+    "postgres:do_epoll_wait": 547,
+    "postgres:running-or-hidden": 92,
+    "postgres:futex_do_wait": 38,
+    "postgres:softleaf_entry_wait_on_locked": 2
+  }
+}

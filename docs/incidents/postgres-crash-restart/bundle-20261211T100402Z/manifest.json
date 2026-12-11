@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "run_id": "postgres-crash-restart-20261211T100402Z",
+  "status": "completed",
+  "error": null,
+  "simulated": false,
+  "data_source": "ysql",
+  "notice": "REAL SQL: latencies and errors come from PostgreSQL/YSQL statements executed by the built-in wire-protocol client. Snapshots and host metrics may still be unavailable or describe only the ClusterScope host.",
+  "data_sources": {
+    "client": "ysql",
+    "snapshots": "yb-master HTTP API, if available",
+    "host": "measured on the ClusterScope host",
+    "fault": "really executed or explicitly not executed; see fault.json"
+  },
+  "versions": {
+    "clusterscope": "0.1.0",
+    "python": "3.12.3",
+    "platform": "Linux x86_64",
+    "cluster_declared": null
+  },
+  "scenario": {
+    "scenario": "postgres-crash-restart",
+    "cluster": {
+      "mode": "local-lab",
+      "nodes": 1,
+      "version": null,
+      "hosts": [
+        "127.0.0.1:5433"
+      ],
+      "user": "yugabyte",
+      "database": "yugabyte",
+      "profile": null,
+      "sslrootcert": null,
+      "allow_writes": true,
+      "sslmode": "prefer"
+    },
+    "workload": {
+      "type": "ysql-insert",
+      "engine": "ysql",
+      "connections": 4,
+      "duration": 90,
+      "ramp": 5,
+      "seed": 42
+    },
+    "fault": {
+      "type": "node-stop",
+      "target_node": 1,
+      "start_after": 30,
+      "duration": 15,
+      "stop_command": "<declared; redacted>",
+      "start_command": "<declared; redacted>"
+    },
+    "capture": {
+      "snapshots": [
+        "before",
+        "during",
+        "after"
+      ],
+      "host_metrics": [
+        "cpu",
+        "memory",
+        "disk",
+        "pressure"
+      ],
+      "stack_sampling": true
+    },
+    "thresholds": {
+      "p99_latency_ms": 50,
+      "error_rate_percent": 1.0
+    }
+  },
+  "connection": {
+    "endpoints": [
+      "127.0.0.1:5433"
+    ],
+    "user": "yugabyte",
+    "database": "yugabyte",
+    "profile": null,
+    "allow_writes": true,
+    "sslmode": "prefer",
+    "sslrootcert": null,
+    "statement": "INSERT of one row into clusterscope_probe",
+    "server_version": "16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
+    "tls": false,
+    "tls_verified": false,
+    "hosts_refused": []
+  },
+  "started_at": "2026-12-11T10:04:02.912+00:00",
+  "ended_at": "2026-12-11T10:05:33.085+00:00",
+  "phases": [
+    {
+      "name": "ramp",
+      "started_at": "2026-12-11T10:04:02.912+00:00",
+      "ended_at": "2026-12-11T10:04:07.912+00:00"
+    },
+    {
+      "name": "baseline",
+      "started_at": "2026-12-11T10:04:07.912+00:00",
+      "ended_at": "2026-12-11T10:04:32.914+00:00"
+    },
+    {
+      "name": "perturb",
+      "started_at": "2026-12-11T10:04:32.914+00:00",
+      "ended_at": "2026-12-11T10:04:47.913+00:00"
+    },
+    {
+      "name": "recover",
+      "started_at": "2026-12-11T10:04:47.913+00:00",
+      "ended_at": "2026-12-11T10:05:32.913+00:00"
+    },
+    {
+      "name": "analyze",
+      "started_at": "2026-12-11T10:05:32.991+00:00",
+      "ended_at": "2026-12-11T10:05:33.084+00:00"
+    }
+  ],
+  "fault": {
+    "type": "node-stop",
+    "target_node": 1,
+    "scope": "whatever the user-declared commands act on",
+    "status": "completed",
+    "executed": true,
+    "cleaned_up": true,
+    "started_at": "2026-12-11T10:04:32.912+00:00",
+    "ended_at": "2026-12-11T10:04:47.913+00:00",
+    "detail": "the declared stop command exited 0",
+    "measurements": {}
+  },
+  "evidence": {
+    "database": "evidence/evidence.sqlite",
+    "tables": [
+      "artifacts",
+      "diagnosis",
+      "host_metrics",
+      "operations",
+      "phases",
+      "run",
+      "samples",
+      "snapshots",
+      "thresholds"
+    ],
+    "dbeaver_instructions": "evidence/DBEAVER.md"
+  },
+  "checksums": {
+    "analysis.json": "65453447aca6749fef2ad69fd1ebbb9cd9589a25ff8b81ea9ec827f0ecb4ae17",
+    "client/histogram.json": "cd0bba1b7fc9e8eec13880ab73daa6719f088f0a140b1b1aa143defd86c071b5",
+    "client/latency.csv": "4ef38b27a219023598025238329e9545a37133ce1258f3739dd185ee9733611d",
+    "client/latency.json": "86dbf3059079ac5116cd4dbdb5806ad9e3b4ed7a43890118a645ab8aacfc406f",
+    "client/summary.json": "d7572068f7133fc0d070eec391ab2b3614e19acb448cd9fe78da5ab811a78787",
+    "evidence/DBEAVER.md": "1e452c499a422c310a9f5427c2c4003b82b888fa243ad0cc283fc855033f1d99",
+    "evidence/artifacts.csv": "65bf79151aa3c84a65a1d710bf86f8c569759d4d384ef9bd9c6626257ea11b86",
+    "evidence/evidence.sqlite": "50523885ad08f3e9ace703a07b4199f5d07f5be2bae74976d1dc28c238fdd366",
+    "evidence/operations.csv": "e6fdfcc691afaeac40d620903354a3e11c707c0229a673e565ac3408851fad09",
+    "evidence/phases.csv": "c09bc855a47d31b0f068f90dc55c1f01fbf95e5afcd63f24f3986e538932e7f6",
+    "evidence/queries.sql": "094a78d50ed5d5259e7498ff1359435055c2897fabd2f5f7d7efa3138e9f9c5e",
+    "evidence/samples.csv": "6c0d106b6dfe2a3f7f920096fe56882d45f690a21068b99798ec79177076b5b0",
+    "evidence/thresholds.csv": "79cd8c6e596cc239cc52ea8ae346a67140db92e96067ec3c39316fb45a2f029c",
+    "fault.json": "0e332a0f24887fc245d4807f6a5fed0c12e14aacf695c2521b93320c8f915770",
+    "host/metrics.csv": "b04b598b773b65b3a60f80a50f94d0b233eaf3799e7267f08103a188d1187439",
+    "host/metrics.json": "f29ab7ec08a06b5ec9a52e928040fcee163477df9392995ffce7f1ffb0d6e156",
+    "host/wait-channels.json": "c97dfaa5493faa9324da2bda4122c914dad3d78e33100ba60c19c3b7229e4e20",
+    "report.html": "603111bb599bed48bd6cbd01b3d1a738301d6f177f6c0dc9d93fb989b10469fc",
+    "snapshots/after/cluster.json": "51dbd2c5313125dd5620fe9e6c9005f89367d3cefe330ccd3d923e2cf6d413a1",
+    "snapshots/before/cluster.json": "bb88681df958c7e7448aeeb2903773b720e68b865c7d65f8fe15eced0f7da129",
+    "snapshots/during/cluster.json": "135705779271b1f12b74cfadeeb9d52046a17e7a9014ea622866a0a338bde021"
+  }
+}

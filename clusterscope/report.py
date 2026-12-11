@@ -245,6 +245,11 @@ def render(manifest, analysis, data, host):
         [[escape(n)] + [_num(p[k]) for k in ("seconds", "throughput", "error_rate_percent",
                                              "p50_ms", "p95_ms", "p99_ms")]
          for n, p in analysis["metrics"]["phases"].items()])
+    if data.get("errors"):
+        phases += "<h3>Errors seen by the client</h3>" + _table(
+            ["SQLSTATE", "Message", "Count"],
+            [[escape(e["sqlstate"] or "–"), escape(e["message"]), _num(e["count"])]
+             for e in data["errors"]])
     timeline = _table(["Phase", "Started", "Ended"],
                       [[escape(p["name"]), p["started_at"], p["ended_at"]] for p in manifest["phases"]])
     raw = _table(["t", "Phase", "Success/s", "Errors", "p50 ms", "p95 ms", "p99 ms"],

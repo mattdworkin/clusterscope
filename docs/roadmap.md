@@ -1,5 +1,15 @@
 # Roadmap decisions
 
+## Availability threshold: next
+
+Found by a real run ([incident write-up](incidents/postgres-crash-restart.md)). A
+PostgreSQL crash made writes unavailable for about 15.9 s, yet the verdict was PASS. The
+overall error rate is attempt-weighted (a dead second has about 20 retried attempts against
+about 8,600 in a healthy second), and p99 counts successes only. Add an opt-in threshold, such
+as `max_unavailable_seconds` (the longest run of seconds with zero successes) or a
+time-weighted error rate, so that an outage fails the verdict. Existing thresholds keep their
+meaning.
+
 ## JDBC sidecar: deferred
 
 ClusterScope's adapter boundary is the workload engine interface: an engine reports

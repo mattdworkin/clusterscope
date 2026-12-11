@@ -208,6 +208,7 @@ class Orchestrator:
             "fault": self.fault.record if self.fault else None,
             "host_summary": collectors.summarize_host(self.host.samples),
             "host_is_database": self._host_is_database(),
+            "errors": self.engine.errors(),
         }
 
     def _seal(self):
@@ -220,7 +221,10 @@ class Orchestrator:
 
         out.write_json("client/latency.json", {**label, "samples": self.samples})
         out.write_csv("client/latency.csv", self.samples)
-        out.write_json("client/summary.json", {**label, **data["client"]})
+        # Distinct SQL errors (SQLSTATE, server message, count), so that an error rate in the
+        # bundle can be explained, e.g. 57P01 shutdown vs 57P03 still in crash recovery.
+        out.write_json("client/summary.json", {**label, **data["client"],
+                                               "errors": data["errors"]})
         out.write_json("client/histogram.json", {
             **label, "phases": {p: h.to_list() for p, h in self.engine.histograms.items()}})
         for when in self.scenario["capture"]["snapshots"]:

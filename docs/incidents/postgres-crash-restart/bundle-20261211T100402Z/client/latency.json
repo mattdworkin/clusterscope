@@ -1,0 +1,2617 @@
+{
+  "simulated": false,
+  "data_source": "ysql",
+  "notice": "REAL SQL: latencies and errors come from PostgreSQL/YSQL statements executed by the built-in wire-protocol client. Snapshots and host metrics may still be unavailable or describe only the ClusterScope host.",
+  "samples": [
+    {
+      "timestamp": "2026-12-11T10:04:03.870+00:00",
+      "fault_active": false,
+      "t": 0,
+      "phase": "ramp",
+      "source": "ysql",
+      "connections": 1,
+      "attempts": 6006,
+      "errors": 0,
+      "throughput": 6317.72,
+      "mean_ms": 0.156,
+      "p50_ms": 0.09,
+      "p95_ms": 0.651,
+      "p99_ms": 1.01,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 6006,
+          "errors": 0,
+          "throughput": 6006,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.156,
+          "p50_ms": 0.09,
+          "p95_ms": 0.651,
+          "p99_ms": 1.01
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:04.910+00:00",
+      "fault_active": false,
+      "t": 1,
+      "phase": "ramp",
+      "source": "ysql",
+      "connections": 1,
+      "attempts": 13017,
+      "errors": 0,
+      "throughput": 13004.28,
+      "mean_ms": 0.076,
+      "p50_ms": 0.057,
+      "p95_ms": 0.137,
+      "p99_ms": 0.295,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 13017,
+          "errors": 0,
+          "throughput": 13017,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.076,
+          "p50_ms": 0.057,
+          "p95_ms": 0.137,
+          "p99_ms": 0.295
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:05.887+00:00",
+      "fault_active": false,
+      "t": 2,
+      "phase": "ramp",
+      "source": "ysql",
+      "connections": 2,
+      "attempts": 13669,
+      "errors": 0,
+      "throughput": 13668.49,
+      "mean_ms": 0.141,
+      "p50_ms": 0.076,
+      "p95_ms": 0.196,
+      "p99_ms": 0.46,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 13669,
+          "errors": 0,
+          "throughput": 13669,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.141,
+          "p50_ms": 0.076,
+          "p95_ms": 0.196,
+          "p99_ms": 0.46
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:06.879+00:00",
+      "fault_active": false,
+      "t": 3,
+      "phase": "ramp",
+      "source": "ysql",
+      "connections": 2,
+      "attempts": 13226,
+      "errors": 0,
+      "throughput": 13246.06,
+      "mean_ms": 0.15,
+      "p50_ms": 0.083,
+      "p95_ms": 0.207,
+      "p99_ms": 0.438,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 13226,
+          "errors": 0,
+          "throughput": 13226,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.15,
+          "p50_ms": 0.083,
+          "p95_ms": 0.207,
+          "p99_ms": 0.438
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:07.876+00:00",
+      "fault_active": false,
+      "t": 4,
+      "phase": "ramp",
+      "source": "ysql",
+      "connections": 3,
+      "attempts": 10182,
+      "errors": 0,
+      "throughput": 10177.09,
+      "mean_ms": 0.287,
+      "p50_ms": 0.137,
+      "p95_ms": 0.333,
+      "p99_ms": 0.694,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 10182,
+          "errors": 0,
+          "throughput": 10182,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.287,
+          "p50_ms": 0.137,
+          "p95_ms": 0.333,
+          "p99_ms": 0.694
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:08.875+00:00",
+      "fault_active": false,
+      "t": 5,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9731,
+      "errors": 0,
+      "throughput": 9729.75,
+      "mean_ms": 0.4,
+      "p50_ms": 0.201,
+      "p95_ms": 0.556,
+      "p99_ms": 1.135,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9731,
+          "errors": 0,
+          "throughput": 9731,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.4,
+          "p50_ms": 0.201,
+          "p95_ms": 0.556,
+          "p99_ms": 1.135
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:09.878+00:00",
+      "fault_active": false,
+      "t": 6,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8291,
+      "errors": 0,
+      "throughput": 8291.14,
+      "mean_ms": 0.48,
+      "p50_ms": 0.232,
+      "p95_ms": 0.681,
+      "p99_ms": 1.936,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8291,
+          "errors": 0,
+          "throughput": 8291,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.48,
+          "p50_ms": 0.232,
+          "p95_ms": 0.681,
+          "p99_ms": 1.936
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:10.880+00:00",
+      "fault_active": false,
+      "t": 7,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9748,
+      "errors": 0,
+      "throughput": 9752.14,
+      "mean_ms": 0.409,
+      "p50_ms": 0.207,
+      "p95_ms": 0.653,
+      "p99_ms": 2.437,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9748,
+          "errors": 0,
+          "throughput": 9748,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.409,
+          "p50_ms": 0.207,
+          "p95_ms": 0.653,
+          "p99_ms": 2.437
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:11.874+00:00",
+      "fault_active": false,
+      "t": 8,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8972,
+      "errors": 0,
+      "throughput": 8969.77,
+      "mean_ms": 0.444,
+      "p50_ms": 0.222,
+      "p95_ms": 0.616,
+      "p99_ms": 1.326,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8972,
+          "errors": 0,
+          "throughput": 8972,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.444,
+          "p50_ms": 0.222,
+          "p95_ms": 0.616,
+          "p99_ms": 1.326
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:12.872+00:00",
+      "fault_active": false,
+      "t": 9,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8347,
+      "errors": 0,
+      "throughput": 8349.37,
+      "mean_ms": 0.477,
+      "p50_ms": 0.235,
+      "p95_ms": 0.647,
+      "p99_ms": 1.164,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8347,
+          "errors": 0,
+          "throughput": 8347,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.477,
+          "p50_ms": 0.235,
+          "p95_ms": 0.647,
+          "p99_ms": 1.164
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:13.874+00:00",
+      "fault_active": false,
+      "t": 10,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8366,
+      "errors": 0,
+      "throughput": 8360.58,
+      "mean_ms": 0.476,
+      "p50_ms": 0.234,
+      "p95_ms": 0.881,
+      "p99_ms": 3.17,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8366,
+          "errors": 0,
+          "throughput": 8366,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.476,
+          "p50_ms": 0.234,
+          "p95_ms": 0.881,
+          "p99_ms": 3.17
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:14.872+00:00",
+      "fault_active": false,
+      "t": 11,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 7341,
+      "errors": 0,
+      "throughput": 7344.23,
+      "mean_ms": 0.542,
+      "p50_ms": 0.306,
+      "p95_ms": 0.887,
+      "p99_ms": 2.407,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 7341,
+          "errors": 0,
+          "throughput": 7341,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.542,
+          "p50_ms": 0.306,
+          "p95_ms": 0.887,
+          "p99_ms": 2.407
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:15.870+00:00",
+      "fault_active": false,
+      "t": 12,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 5903,
+      "errors": 0,
+      "throughput": 5902.17,
+      "mean_ms": 0.673,
+      "p50_ms": 0.299,
+      "p95_ms": 1.336,
+      "p99_ms": 8.383,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 5903,
+          "errors": 0,
+          "throughput": 5903,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.673,
+          "p50_ms": 0.299,
+          "p95_ms": 1.336,
+          "p99_ms": 8.383
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:16.876+00:00",
+      "fault_active": false,
+      "t": 13,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 7427,
+      "errors": 0,
+      "throughput": 7429.46,
+      "mean_ms": 0.536,
+      "p50_ms": 0.258,
+      "p95_ms": 0.917,
+      "p99_ms": 2.835,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 7427,
+          "errors": 0,
+          "throughput": 7427,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.536,
+          "p50_ms": 0.258,
+          "p95_ms": 0.917,
+          "p99_ms": 2.835
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:17.878+00:00",
+      "fault_active": false,
+      "t": 14,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 6985,
+      "errors": 0,
+      "throughput": 6985.88,
+      "mean_ms": 0.57,
+      "p50_ms": 0.279,
+      "p95_ms": 0.88,
+      "p99_ms": 2.636,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 6985,
+          "errors": 0,
+          "throughput": 6985,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.57,
+          "p50_ms": 0.279,
+          "p95_ms": 0.88,
+          "p99_ms": 2.636
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:18.877+00:00",
+      "fault_active": false,
+      "t": 15,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 7676,
+      "errors": 0,
+      "throughput": 7669.46,
+      "mean_ms": 0.52,
+      "p50_ms": 0.249,
+      "p95_ms": 0.713,
+      "p99_ms": 2.214,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 7676,
+          "errors": 0,
+          "throughput": 7676,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.52,
+          "p50_ms": 0.249,
+          "p95_ms": 0.713,
+          "p99_ms": 2.214
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:19.873+00:00",
+      "fault_active": false,
+      "t": 16,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 7454,
+      "errors": 0,
+      "throughput": 7452.75,
+      "mean_ms": 0.535,
+      "p50_ms": 0.252,
+      "p95_ms": 0.717,
+      "p99_ms": 2.321,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 7454,
+          "errors": 0,
+          "throughput": 7454,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.535,
+          "p50_ms": 0.252,
+          "p95_ms": 0.717,
+          "p99_ms": 2.321
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:20.873+00:00",
+      "fault_active": false,
+      "t": 17,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8846,
+      "errors": 0,
+      "throughput": 8854.74,
+      "mean_ms": 0.45,
+      "p50_ms": 0.216,
+      "p95_ms": 0.633,
+      "p99_ms": 1.688,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8846,
+          "errors": 0,
+          "throughput": 8846,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.45,
+          "p50_ms": 0.216,
+          "p95_ms": 0.633,
+          "p99_ms": 1.688
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:21.874+00:00",
+      "fault_active": false,
+      "t": 18,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8830,
+      "errors": 0,
+      "throughput": 8828.59,
+      "mean_ms": 0.451,
+      "p50_ms": 0.224,
+      "p95_ms": 0.586,
+      "p99_ms": 1.056,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8830,
+          "errors": 0,
+          "throughput": 8830,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.451,
+          "p50_ms": 0.224,
+          "p95_ms": 0.586,
+          "p99_ms": 1.056
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:22.874+00:00",
+      "fault_active": false,
+      "t": 19,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8887,
+      "errors": 0,
+      "throughput": 8886.79,
+      "mean_ms": 0.448,
+      "p50_ms": 0.22,
+      "p95_ms": 0.58,
+      "p99_ms": 1.329,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8887,
+          "errors": 0,
+          "throughput": 8887,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.448,
+          "p50_ms": 0.22,
+          "p95_ms": 0.58,
+          "p99_ms": 1.329
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:23.874+00:00",
+      "fault_active": false,
+      "t": 20,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8969,
+      "errors": 0,
+      "throughput": 8968.4,
+      "mean_ms": 0.443,
+      "p50_ms": 0.225,
+      "p95_ms": 0.668,
+      "p99_ms": 1.919,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8969,
+          "errors": 0,
+          "throughput": 8969,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.443,
+          "p50_ms": 0.225,
+          "p95_ms": 0.668,
+          "p99_ms": 1.919
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:24.874+00:00",
+      "fault_active": false,
+      "t": 21,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9191,
+      "errors": 0,
+      "throughput": 9191.71,
+      "mean_ms": 0.435,
+      "p50_ms": 0.216,
+      "p95_ms": 0.573,
+      "p99_ms": 1.127,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9191,
+          "errors": 0,
+          "throughput": 9191,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.435,
+          "p50_ms": 0.216,
+          "p95_ms": 0.573,
+          "p99_ms": 1.127
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:25.875+00:00",
+      "fault_active": false,
+      "t": 22,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9521,
+      "errors": 0,
+      "throughput": 9522.24,
+      "mean_ms": 0.419,
+      "p50_ms": 0.206,
+      "p95_ms": 0.536,
+      "p99_ms": 1.254,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9521,
+          "errors": 0,
+          "throughput": 9521,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.419,
+          "p50_ms": 0.206,
+          "p95_ms": 0.536,
+          "p99_ms": 1.254
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:26.874+00:00",
+      "fault_active": false,
+      "t": 23,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9713,
+      "errors": 0,
+      "throughput": 9711.13,
+      "mean_ms": 0.41,
+      "p50_ms": 0.205,
+      "p95_ms": 0.501,
+      "p99_ms": 1.02,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9713,
+          "errors": 0,
+          "throughput": 9713,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.41,
+          "p50_ms": 0.205,
+          "p95_ms": 0.501,
+          "p99_ms": 1.02
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:27.875+00:00",
+      "fault_active": false,
+      "t": 24,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9272,
+      "errors": 0,
+      "throughput": 9273.59,
+      "mean_ms": 0.43,
+      "p50_ms": 0.208,
+      "p95_ms": 0.657,
+      "p99_ms": 2.461,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9272,
+          "errors": 0,
+          "throughput": 9272,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.43,
+          "p50_ms": 0.208,
+          "p95_ms": 0.657,
+          "p99_ms": 2.461
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:28.874+00:00",
+      "fault_active": false,
+      "t": 25,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8944,
+      "errors": 0,
+      "throughput": 8941.95,
+      "mean_ms": 0.446,
+      "p50_ms": 0.214,
+      "p95_ms": 0.645,
+      "p99_ms": 2.215,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8944,
+          "errors": 0,
+          "throughput": 8944,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.446,
+          "p50_ms": 0.214,
+          "p95_ms": 0.645,
+          "p99_ms": 2.215
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:29.874+00:00",
+      "fault_active": false,
+      "t": 26,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9048,
+      "errors": 0,
+      "throughput": 9048.85,
+      "mean_ms": 0.44,
+      "p50_ms": 0.217,
+      "p95_ms": 0.589,
+      "p99_ms": 1.548,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9048,
+          "errors": 0,
+          "throughput": 9048,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.44,
+          "p50_ms": 0.217,
+          "p95_ms": 0.589,
+          "p99_ms": 1.548
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:30.879+00:00",
+      "fault_active": false,
+      "t": 27,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9933,
+      "errors": 0,
+      "throughput": 9934.0,
+      "mean_ms": 0.401,
+      "p50_ms": 0.216,
+      "p95_ms": 0.621,
+      "p99_ms": 2.239,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9933,
+          "errors": 0,
+          "throughput": 9933,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.401,
+          "p50_ms": 0.216,
+          "p95_ms": 0.621,
+          "p99_ms": 2.239
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:31.872+00:00",
+      "fault_active": false,
+      "t": 28,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 7880,
+      "errors": 0,
+      "throughput": 7879.63,
+      "mean_ms": 0.506,
+      "p50_ms": 0.248,
+      "p95_ms": 0.743,
+      "p99_ms": 1.827,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 7880,
+          "errors": 0,
+          "throughput": 7880,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.506,
+          "p50_ms": 0.248,
+          "p95_ms": 0.743,
+          "p99_ms": 1.827
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:32.873+00:00",
+      "fault_active": false,
+      "t": 29,
+      "phase": "baseline",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8779,
+      "errors": 0,
+      "throughput": 8779.95,
+      "mean_ms": 0.454,
+      "p50_ms": 0.213,
+      "p95_ms": 0.58,
+      "p99_ms": 1.674,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8779,
+          "errors": 0,
+          "throughput": 8779,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.454,
+          "p50_ms": 0.213,
+          "p95_ms": 0.58,
+          "p99_ms": 1.674
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:33.865+00:00",
+      "fault_active": false,
+      "t": 30,
+      "phase": "perturb",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 668,
+      "errors": 20,
+      "throughput": 646.92,
+      "mean_ms": 0.597,
+      "p50_ms": 0.186,
+      "p95_ms": 1.184,
+      "p99_ms": 6.807,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 668,
+          "errors": 20,
+          "throughput": 648,
+          "error_rate_percent": 2.994,
+          "mean_ms": 0.597,
+          "p50_ms": 0.186,
+          "p95_ms": 1.184,
+          "p99_ms": 6.807
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:34.863+00:00",
+      "fault_active": true,
+      "t": 31,
+      "phase": "perturb",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 20,
+      "errors": 20,
+      "throughput": 0.0,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "connect_ms": null,
+      "connect_share": null,
+      "operations": {
+        "insert": {
+          "attempts": 20,
+          "errors": 20,
+          "throughput": 0,
+          "error_rate_percent": 100.0,
+          "mean_ms": null,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:35.863+00:00",
+      "fault_active": true,
+      "t": 32,
+      "phase": "perturb",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 20,
+      "errors": 20,
+      "throughput": 0.0,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "connect_ms": null,
+      "connect_share": null,
+      "operations": {
+        "insert": {
+          "attempts": 20,
+          "errors": 20,
+          "throughput": 0,
+          "error_rate_percent": 100.0,
+          "mean_ms": null,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:36.863+00:00",
+      "fault_active": true,
+      "t": 33,
+      "phase": "perturb",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 20,
+      "errors": 20,
+      "throughput": 0.0,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "connect_ms": null,
+      "connect_share": null,
+      "operations": {
+        "insert": {
+          "attempts": 20,
+          "errors": 20,
+          "throughput": 0,
+          "error_rate_percent": 100.0,
+          "mean_ms": null,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:37.863+00:00",
+      "fault_active": true,
+      "t": 34,
+      "phase": "perturb",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 20,
+      "errors": 20,
+      "throughput": 0.0,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "connect_ms": null,
+      "connect_share": null,
+      "operations": {
+        "insert": {
+          "attempts": 20,
+          "errors": 20,
+          "throughput": 0,
+          "error_rate_percent": 100.0,
+          "mean_ms": null,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:38.863+00:00",
+      "fault_active": true,
+      "t": 35,
+      "phase": "perturb",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 20,
+      "errors": 20,
+      "throughput": 0.0,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "connect_ms": null,
+      "connect_share": null,
+      "operations": {
+        "insert": {
+          "attempts": 20,
+          "errors": 20,
+          "throughput": 0,
+          "error_rate_percent": 100.0,
+          "mean_ms": null,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:39.863+00:00",
+      "fault_active": true,
+      "t": 36,
+      "phase": "perturb",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 20,
+      "errors": 20,
+      "throughput": 0.0,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "connect_ms": null,
+      "connect_share": null,
+      "operations": {
+        "insert": {
+          "attempts": 20,
+          "errors": 20,
+          "throughput": 0,
+          "error_rate_percent": 100.0,
+          "mean_ms": null,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:40.863+00:00",
+      "fault_active": true,
+      "t": 37,
+      "phase": "perturb",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 20,
+      "errors": 20,
+      "throughput": 0.0,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "connect_ms": null,
+      "connect_share": null,
+      "operations": {
+        "insert": {
+          "attempts": 20,
+          "errors": 20,
+          "throughput": 0,
+          "error_rate_percent": 100.0,
+          "mean_ms": null,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:41.863+00:00",
+      "fault_active": true,
+      "t": 38,
+      "phase": "perturb",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 20,
+      "errors": 20,
+      "throughput": 0.0,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "connect_ms": null,
+      "connect_share": null,
+      "operations": {
+        "insert": {
+          "attempts": 20,
+          "errors": 20,
+          "throughput": 0,
+          "error_rate_percent": 100.0,
+          "mean_ms": null,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:42.863+00:00",
+      "fault_active": true,
+      "t": 39,
+      "phase": "perturb",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 20,
+      "errors": 20,
+      "throughput": 0.0,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "connect_ms": null,
+      "connect_share": null,
+      "operations": {
+        "insert": {
+          "attempts": 20,
+          "errors": 20,
+          "throughput": 0,
+          "error_rate_percent": 100.0,
+          "mean_ms": null,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:43.863+00:00",
+      "fault_active": true,
+      "t": 40,
+      "phase": "perturb",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 20,
+      "errors": 20,
+      "throughput": 0.0,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "connect_ms": null,
+      "connect_share": null,
+      "operations": {
+        "insert": {
+          "attempts": 20,
+          "errors": 20,
+          "throughput": 0,
+          "error_rate_percent": 100.0,
+          "mean_ms": null,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:44.863+00:00",
+      "fault_active": true,
+      "t": 41,
+      "phase": "perturb",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 20,
+      "errors": 20,
+      "throughput": 0.0,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "connect_ms": null,
+      "connect_share": null,
+      "operations": {
+        "insert": {
+          "attempts": 20,
+          "errors": 20,
+          "throughput": 0,
+          "error_rate_percent": 100.0,
+          "mean_ms": null,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:45.863+00:00",
+      "fault_active": true,
+      "t": 42,
+      "phase": "perturb",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 20,
+      "errors": 20,
+      "throughput": 0.0,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "connect_ms": null,
+      "connect_share": null,
+      "operations": {
+        "insert": {
+          "attempts": 20,
+          "errors": 20,
+          "throughput": 0,
+          "error_rate_percent": 100.0,
+          "mean_ms": null,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:46.863+00:00",
+      "fault_active": true,
+      "t": 43,
+      "phase": "perturb",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 20,
+      "errors": 20,
+      "throughput": 0.0,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "connect_ms": null,
+      "connect_share": null,
+      "operations": {
+        "insert": {
+          "attempts": 20,
+          "errors": 20,
+          "throughput": 0,
+          "error_rate_percent": 100.0,
+          "mean_ms": null,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:47.863+00:00",
+      "fault_active": true,
+      "t": 44,
+      "phase": "perturb",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 20,
+      "errors": 20,
+      "throughput": 0.0,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "connect_ms": null,
+      "connect_share": null,
+      "operations": {
+        "insert": {
+          "attempts": 20,
+          "errors": 20,
+          "throughput": 0,
+          "error_rate_percent": 100.0,
+          "mean_ms": null,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:48.863+00:00",
+      "fault_active": false,
+      "t": 45,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 20,
+      "errors": 20,
+      "throughput": 0.0,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "connect_ms": null,
+      "connect_share": null,
+      "operations": {
+        "insert": {
+          "attempts": 20,
+          "errors": 20,
+          "throughput": 0,
+          "error_rate_percent": 100.0,
+          "mean_ms": null,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:49.871+00:00",
+      "fault_active": false,
+      "t": 46,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 6926,
+      "errors": 0,
+      "throughput": 6932.2,
+      "mean_ms": 0.463,
+      "p50_ms": 0.215,
+      "p95_ms": 0.69,
+      "p99_ms": 2.352,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 6926,
+          "errors": 0,
+          "throughput": 6926,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.463,
+          "p50_ms": 0.215,
+          "p95_ms": 0.69,
+          "p99_ms": 2.352
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:50.874+00:00",
+      "fault_active": false,
+      "t": 47,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8758,
+      "errors": 0,
+      "throughput": 8754.01,
+      "mean_ms": 0.455,
+      "p50_ms": 0.214,
+      "p95_ms": 0.629,
+      "p99_ms": 2.353,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8758,
+          "errors": 0,
+          "throughput": 8758,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.455,
+          "p50_ms": 0.214,
+          "p95_ms": 0.629,
+          "p99_ms": 2.353
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:51.874+00:00",
+      "fault_active": false,
+      "t": 48,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8946,
+      "errors": 0,
+      "throughput": 8949.52,
+      "mean_ms": 0.445,
+      "p50_ms": 0.226,
+      "p95_ms": 0.549,
+      "p99_ms": 0.949,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8946,
+          "errors": 0,
+          "throughput": 8946,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.445,
+          "p50_ms": 0.226,
+          "p95_ms": 0.549,
+          "p99_ms": 0.949
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:52.874+00:00",
+      "fault_active": false,
+      "t": 49,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8793,
+      "errors": 0,
+      "throughput": 8792.63,
+      "mean_ms": 0.453,
+      "p50_ms": 0.221,
+      "p95_ms": 0.652,
+      "p99_ms": 1.585,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8793,
+          "errors": 0,
+          "throughput": 8793,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.453,
+          "p50_ms": 0.221,
+          "p95_ms": 0.652,
+          "p99_ms": 1.585
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:53.871+00:00",
+      "fault_active": false,
+      "t": 50,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 7389,
+      "errors": 0,
+      "throughput": 7390.04,
+      "mean_ms": 0.539,
+      "p50_ms": 0.281,
+      "p95_ms": 0.867,
+      "p99_ms": 2.858,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 7389,
+          "errors": 0,
+          "throughput": 7389,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.539,
+          "p50_ms": 0.281,
+          "p95_ms": 0.867,
+          "p99_ms": 2.858
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:54.872+00:00",
+      "fault_active": false,
+      "t": 51,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8273,
+      "errors": 0,
+      "throughput": 8272.76,
+      "mean_ms": 0.482,
+      "p50_ms": 0.236,
+      "p95_ms": 0.67,
+      "p99_ms": 1.964,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8273,
+          "errors": 0,
+          "throughput": 8273,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.482,
+          "p50_ms": 0.236,
+          "p95_ms": 0.67,
+          "p99_ms": 1.964
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:55.875+00:00",
+      "fault_active": false,
+      "t": 52,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 10075,
+      "errors": 0,
+      "throughput": 10073.45,
+      "mean_ms": 0.396,
+      "p50_ms": 0.206,
+      "p95_ms": 0.521,
+      "p99_ms": 1.139,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 10075,
+          "errors": 0,
+          "throughput": 10075,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.396,
+          "p50_ms": 0.206,
+          "p95_ms": 0.521,
+          "p99_ms": 1.139
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:56.874+00:00",
+      "fault_active": false,
+      "t": 53,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9013,
+      "errors": 0,
+      "throughput": 9013.24,
+      "mean_ms": 0.442,
+      "p50_ms": 0.22,
+      "p95_ms": 0.58,
+      "p99_ms": 1.116,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9013,
+          "errors": 0,
+          "throughput": 9013,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.442,
+          "p50_ms": 0.22,
+          "p95_ms": 0.58,
+          "p99_ms": 1.116
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:57.874+00:00",
+      "fault_active": false,
+      "t": 54,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9562,
+      "errors": 0,
+      "throughput": 9563.15,
+      "mean_ms": 0.417,
+      "p50_ms": 0.212,
+      "p95_ms": 0.53,
+      "p99_ms": 0.98,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9562,
+          "errors": 0,
+          "throughput": 9562,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.417,
+          "p50_ms": 0.212,
+          "p95_ms": 0.53,
+          "p99_ms": 0.98
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:58.876+00:00",
+      "fault_active": false,
+      "t": 55,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 10459,
+      "errors": 0,
+      "throughput": 10456.38,
+      "mean_ms": 0.381,
+      "p50_ms": 0.202,
+      "p95_ms": 0.497,
+      "p99_ms": 0.862,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 10459,
+          "errors": 0,
+          "throughput": 10459,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.381,
+          "p50_ms": 0.202,
+          "p95_ms": 0.497,
+          "p99_ms": 0.862
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:04:59.875+00:00",
+      "fault_active": false,
+      "t": 56,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9336,
+      "errors": 0,
+      "throughput": 9337.89,
+      "mean_ms": 0.427,
+      "p50_ms": 0.215,
+      "p95_ms": 0.524,
+      "p99_ms": 0.87,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9336,
+          "errors": 0,
+          "throughput": 9336,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.427,
+          "p50_ms": 0.215,
+          "p95_ms": 0.524,
+          "p99_ms": 0.87
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:00.876+00:00",
+      "fault_active": false,
+      "t": 57,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8852,
+      "errors": 0,
+      "throughput": 8834.38,
+      "mean_ms": 0.451,
+      "p50_ms": 0.233,
+      "p95_ms": 0.675,
+      "p99_ms": 2.485,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8852,
+          "errors": 0,
+          "throughput": 8852,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.451,
+          "p50_ms": 0.233,
+          "p95_ms": 0.675,
+          "p99_ms": 2.485
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:01.875+00:00",
+      "fault_active": false,
+      "t": 58,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9771,
+      "errors": 0,
+      "throughput": 9789.42,
+      "mean_ms": 0.407,
+      "p50_ms": 0.206,
+      "p95_ms": 0.504,
+      "p99_ms": 0.893,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9771,
+          "errors": 0,
+          "throughput": 9771,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.407,
+          "p50_ms": 0.206,
+          "p95_ms": 0.504,
+          "p99_ms": 0.893
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:02.875+00:00",
+      "fault_active": false,
+      "t": 59,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9386,
+      "errors": 0,
+      "throughput": 9385.61,
+      "mean_ms": 0.425,
+      "p50_ms": 0.212,
+      "p95_ms": 0.525,
+      "p99_ms": 1.006,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9386,
+          "errors": 0,
+          "throughput": 9386,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.425,
+          "p50_ms": 0.212,
+          "p95_ms": 0.525,
+          "p99_ms": 1.006
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:03.875+00:00",
+      "fault_active": false,
+      "t": 60,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9971,
+      "errors": 0,
+      "throughput": 9970.69,
+      "mean_ms": 0.4,
+      "p50_ms": 0.211,
+      "p95_ms": 0.556,
+      "p99_ms": 1.138,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9971,
+          "errors": 0,
+          "throughput": 9971,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.4,
+          "p50_ms": 0.211,
+          "p95_ms": 0.556,
+          "p99_ms": 1.138
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:04.880+00:00",
+      "fault_active": false,
+      "t": 61,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 10261,
+      "errors": 0,
+      "throughput": 10219.11,
+      "mean_ms": 0.39,
+      "p50_ms": 0.199,
+      "p95_ms": 0.519,
+      "p99_ms": 2.135,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 10261,
+          "errors": 0,
+          "throughput": 10261,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.39,
+          "p50_ms": 0.199,
+          "p95_ms": 0.519,
+          "p99_ms": 2.135
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:05.875+00:00",
+      "fault_active": false,
+      "t": 62,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9482,
+      "errors": 0,
+      "throughput": 9523.66,
+      "mean_ms": 0.418,
+      "p50_ms": 0.203,
+      "p95_ms": 0.529,
+      "p99_ms": 1.281,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9482,
+          "errors": 0,
+          "throughput": 9482,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.418,
+          "p50_ms": 0.203,
+          "p95_ms": 0.529,
+          "p99_ms": 1.281
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:06.874+00:00",
+      "fault_active": false,
+      "t": 63,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9188,
+      "errors": 0,
+      "throughput": 9185.57,
+      "mean_ms": 0.434,
+      "p50_ms": 0.215,
+      "p95_ms": 0.556,
+      "p99_ms": 1.126,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9188,
+          "errors": 0,
+          "throughput": 9188,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.434,
+          "p50_ms": 0.215,
+          "p95_ms": 0.556,
+          "p99_ms": 1.126
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:07.874+00:00",
+      "fault_active": false,
+      "t": 64,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8669,
+      "errors": 0,
+      "throughput": 8669.03,
+      "mean_ms": 0.46,
+      "p50_ms": 0.234,
+      "p95_ms": 0.587,
+      "p99_ms": 1.129,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8669,
+          "errors": 0,
+          "throughput": 8669,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.46,
+          "p50_ms": 0.234,
+          "p95_ms": 0.587,
+          "p99_ms": 1.129
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:08.876+00:00",
+      "fault_active": false,
+      "t": 65,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9951,
+      "errors": 0,
+      "throughput": 9952.23,
+      "mean_ms": 0.4,
+      "p50_ms": 0.204,
+      "p95_ms": 0.515,
+      "p99_ms": 0.973,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9951,
+          "errors": 0,
+          "throughput": 9951,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.4,
+          "p50_ms": 0.204,
+          "p95_ms": 0.515,
+          "p99_ms": 0.973
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:09.873+00:00",
+      "fault_active": false,
+      "t": 66,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 7719,
+      "errors": 0,
+      "throughput": 7718.29,
+      "mean_ms": 0.516,
+      "p50_ms": 0.257,
+      "p95_ms": 0.665,
+      "p99_ms": 2.772,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 7719,
+          "errors": 0,
+          "throughput": 7719,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.516,
+          "p50_ms": 0.257,
+          "p95_ms": 0.665,
+          "p99_ms": 2.772
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:10.873+00:00",
+      "fault_active": false,
+      "t": 67,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8351,
+      "errors": 0,
+      "throughput": 8351.48,
+      "mean_ms": 0.477,
+      "p50_ms": 0.235,
+      "p95_ms": 0.655,
+      "p99_ms": 1.434,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8351,
+          "errors": 0,
+          "throughput": 8351,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.477,
+          "p50_ms": 0.235,
+          "p95_ms": 0.655,
+          "p99_ms": 1.434
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:11.890+00:00",
+      "fault_active": false,
+      "t": 68,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 10151,
+      "errors": 0,
+      "throughput": 10087.46,
+      "mean_ms": 0.392,
+      "p50_ms": 0.198,
+      "p95_ms": 0.508,
+      "p99_ms": 1.572,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 10151,
+          "errors": 0,
+          "throughput": 10151,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.392,
+          "p50_ms": 0.198,
+          "p95_ms": 0.508,
+          "p99_ms": 1.572
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:12.876+00:00",
+      "fault_active": false,
+      "t": 69,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9620,
+      "errors": 0,
+      "throughput": 9678.94,
+      "mean_ms": 0.415,
+      "p50_ms": 0.203,
+      "p95_ms": 0.607,
+      "p99_ms": 2.496,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9620,
+          "errors": 0,
+          "throughput": 9620,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.415,
+          "p50_ms": 0.203,
+          "p95_ms": 0.607,
+          "p99_ms": 2.496
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:13.874+00:00",
+      "fault_active": false,
+      "t": 70,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9452,
+      "errors": 0,
+      "throughput": 9454.34,
+      "mean_ms": 0.421,
+      "p50_ms": 0.239,
+      "p95_ms": 0.648,
+      "p99_ms": 1.331,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9452,
+          "errors": 0,
+          "throughput": 9452,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.421,
+          "p50_ms": 0.239,
+          "p95_ms": 0.648,
+          "p99_ms": 1.331
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:14.876+00:00",
+      "fault_active": false,
+      "t": 71,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9764,
+      "errors": 0,
+      "throughput": 9765.28,
+      "mean_ms": 0.408,
+      "p50_ms": 0.207,
+      "p95_ms": 0.494,
+      "p99_ms": 0.959,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9764,
+          "errors": 0,
+          "throughput": 9764,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.408,
+          "p50_ms": 0.207,
+          "p95_ms": 0.494,
+          "p99_ms": 0.959
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:15.875+00:00",
+      "fault_active": false,
+      "t": 72,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9128,
+      "errors": 0,
+      "throughput": 9124.57,
+      "mean_ms": 0.437,
+      "p50_ms": 0.213,
+      "p95_ms": 0.586,
+      "p99_ms": 1.38,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9128,
+          "errors": 0,
+          "throughput": 9128,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.437,
+          "p50_ms": 0.213,
+          "p95_ms": 0.586,
+          "p99_ms": 1.38
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:16.875+00:00",
+      "fault_active": false,
+      "t": 73,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9053,
+      "errors": 0,
+      "throughput": 9055.07,
+      "mean_ms": 0.44,
+      "p50_ms": 0.217,
+      "p95_ms": 0.573,
+      "p99_ms": 1.305,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9053,
+          "errors": 0,
+          "throughput": 9053,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.44,
+          "p50_ms": 0.217,
+          "p95_ms": 0.573,
+          "p99_ms": 1.305
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:17.875+00:00",
+      "fault_active": false,
+      "t": 74,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9380,
+      "errors": 0,
+      "throughput": 9375.25,
+      "mean_ms": 0.425,
+      "p50_ms": 0.22,
+      "p95_ms": 0.647,
+      "p99_ms": 2.028,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9380,
+          "errors": 0,
+          "throughput": 9380,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.425,
+          "p50_ms": 0.22,
+          "p95_ms": 0.647,
+          "p99_ms": 2.028
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:18.874+00:00",
+      "fault_active": false,
+      "t": 75,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 7964,
+      "errors": 0,
+      "throughput": 7965.24,
+      "mean_ms": 0.5,
+      "p50_ms": 0.263,
+      "p95_ms": 0.787,
+      "p99_ms": 2.211,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 7964,
+          "errors": 0,
+          "throughput": 7964,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.5,
+          "p50_ms": 0.263,
+          "p95_ms": 0.787,
+          "p99_ms": 2.211
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:19.873+00:00",
+      "fault_active": false,
+      "t": 76,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8042,
+      "errors": 0,
+      "throughput": 8042.85,
+      "mean_ms": 0.496,
+      "p50_ms": 0.246,
+      "p95_ms": 0.673,
+      "p99_ms": 1.585,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8042,
+          "errors": 0,
+          "throughput": 8042,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.496,
+          "p50_ms": 0.246,
+          "p95_ms": 0.673,
+          "p99_ms": 1.585
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:20.872+00:00",
+      "fault_active": false,
+      "t": 77,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 7088,
+      "errors": 0,
+      "throughput": 7087.44,
+      "mean_ms": 0.563,
+      "p50_ms": 0.228,
+      "p95_ms": 0.705,
+      "p99_ms": 2.893,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 7088,
+          "errors": 0,
+          "throughput": 7088,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.563,
+          "p50_ms": 0.228,
+          "p95_ms": 0.705,
+          "p99_ms": 2.893
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:21.874+00:00",
+      "fault_active": false,
+      "t": 78,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8663,
+      "errors": 0,
+      "throughput": 8664.61,
+      "mean_ms": 0.46,
+      "p50_ms": 0.232,
+      "p95_ms": 0.585,
+      "p99_ms": 1.084,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8663,
+          "errors": 0,
+          "throughput": 8663,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.46,
+          "p50_ms": 0.232,
+          "p95_ms": 0.585,
+          "p99_ms": 1.084
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:22.874+00:00",
+      "fault_active": false,
+      "t": 79,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8894,
+      "errors": 0,
+      "throughput": 8894.32,
+      "mean_ms": 0.448,
+      "p50_ms": 0.208,
+      "p95_ms": 0.709,
+      "p99_ms": 1.969,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8894,
+          "errors": 0,
+          "throughput": 8894,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.448,
+          "p50_ms": 0.208,
+          "p95_ms": 0.709,
+          "p99_ms": 1.969
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:23.874+00:00",
+      "fault_active": false,
+      "t": 80,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 9434,
+      "errors": 0,
+      "throughput": 9435.15,
+      "mean_ms": 0.422,
+      "p50_ms": 0.214,
+      "p95_ms": 0.632,
+      "p99_ms": 1.442,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 9434,
+          "errors": 0,
+          "throughput": 9434,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.422,
+          "p50_ms": 0.214,
+          "p95_ms": 0.632,
+          "p99_ms": 1.442
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:24.874+00:00",
+      "fault_active": false,
+      "t": 81,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8310,
+      "errors": 0,
+      "throughput": 8309.44,
+      "mean_ms": 0.48,
+      "p50_ms": 0.237,
+      "p95_ms": 0.657,
+      "p99_ms": 1.199,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8310,
+          "errors": 0,
+          "throughput": 8310,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.48,
+          "p50_ms": 0.237,
+          "p95_ms": 0.657,
+          "p99_ms": 1.199
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:25.875+00:00",
+      "fault_active": false,
+      "t": 82,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 7371,
+      "errors": 0,
+      "throughput": 7370.1,
+      "mean_ms": 0.541,
+      "p50_ms": 0.28,
+      "p95_ms": 1.126,
+      "p99_ms": 3.896,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 7371,
+          "errors": 0,
+          "throughput": 7371,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.541,
+          "p50_ms": 0.28,
+          "p95_ms": 1.126,
+          "p99_ms": 3.896
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:26.872+00:00",
+      "fault_active": false,
+      "t": 83,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 7400,
+      "errors": 0,
+      "throughput": 7400.3,
+      "mean_ms": 0.539,
+      "p50_ms": 0.257,
+      "p95_ms": 0.921,
+      "p99_ms": 3.141,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 7400,
+          "errors": 0,
+          "throughput": 7400,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.539,
+          "p50_ms": 0.257,
+          "p95_ms": 0.921,
+          "p99_ms": 3.141
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:27.879+00:00",
+      "fault_active": false,
+      "t": 84,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 7945,
+      "errors": 0,
+      "throughput": 7937.51,
+      "mean_ms": 0.502,
+      "p50_ms": 0.244,
+      "p95_ms": 0.676,
+      "p99_ms": 1.91,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 7945,
+          "errors": 0,
+          "throughput": 7945,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.502,
+          "p50_ms": 0.244,
+          "p95_ms": 0.676,
+          "p99_ms": 1.91
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:28.873+00:00",
+      "fault_active": false,
+      "t": 85,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8131,
+      "errors": 0,
+      "throughput": 8140.62,
+      "mean_ms": 0.49,
+      "p50_ms": 0.227,
+      "p95_ms": 0.699,
+      "p99_ms": 1.761,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8131,
+          "errors": 0,
+          "throughput": 8131,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.49,
+          "p50_ms": 0.227,
+          "p95_ms": 0.699,
+          "p99_ms": 1.761
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:29.922+00:00",
+      "fault_active": false,
+      "t": 86,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 7586,
+      "errors": 0,
+      "throughput": 7243.95,
+      "mean_ms": 0.55,
+      "p50_ms": 0.252,
+      "p95_ms": 0.886,
+      "p99_ms": 2.34,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 7586,
+          "errors": 0,
+          "throughput": 7586,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.55,
+          "p50_ms": 0.252,
+          "p95_ms": 0.886,
+          "p99_ms": 2.34
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:30.890+00:00",
+      "fault_active": false,
+      "t": 87,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8045,
+      "errors": 0,
+      "throughput": 8354.4,
+      "mean_ms": 0.477,
+      "p50_ms": 0.238,
+      "p95_ms": 0.67,
+      "p99_ms": 2.689,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8045,
+          "errors": 0,
+          "throughput": 8045,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.477,
+          "p50_ms": 0.238,
+          "p95_ms": 0.67,
+          "p99_ms": 2.689
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:31.874+00:00",
+      "fault_active": false,
+      "t": 88,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8649,
+      "errors": 0,
+      "throughput": 8735.12,
+      "mean_ms": 0.456,
+      "p50_ms": 0.22,
+      "p95_ms": 0.607,
+      "p99_ms": 1.499,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8649,
+          "errors": 0,
+          "throughput": 8649,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.456,
+          "p50_ms": 0.22,
+          "p95_ms": 0.607,
+          "p99_ms": 1.499
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-11T10:05:32.878+00:00",
+      "fault_active": false,
+      "t": 89,
+      "phase": "recover",
+      "source": "ysql",
+      "connections": 4,
+      "attempts": 8104,
+      "errors": 0,
+      "throughput": 8100.37,
+      "mean_ms": 0.492,
+      "p50_ms": 0.226,
+      "p95_ms": 0.762,
+      "p99_ms": 2.669,
+      "connect_ms": 0.0,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 8104,
+          "errors": 0,
+          "throughput": 8104,
+          "error_rate_percent": 0.0,
+          "mean_ms": 0.492,
+          "p50_ms": 0.226,
+          "p95_ms": 0.762,
+          "p99_ms": 2.669
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "node-stop",
+  "target_node": 1,
+  "scope": "whatever the user-declared commands act on",
+  "status": "completed",
+  "executed": true,
+  "cleaned_up": true,
+  "started_at": "2026-12-11T10:04:32.912+00:00",
+  "ended_at": "2026-12-11T10:04:47.913+00:00",
+  "detail": "the declared stop command exited 0",
+  "measurements": {}
+}

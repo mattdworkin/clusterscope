@@ -1,0 +1,7 @@
+.git
+.quickstart
+bundles
+docs
+tests
+**/__pycache__
+*.pyc

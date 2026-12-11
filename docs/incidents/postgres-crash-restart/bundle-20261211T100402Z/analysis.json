@@ -1,0 +1,393 @@
+{
+  "simulated": false,
+  "data_source": "ysql",
+  "notice": "REAL SQL: latencies and errors come from PostgreSQL/YSQL statements executed by the built-in wire-protocol client. Snapshots and host metrics may still be unavailable or describe only the ClusterScope host.",
+  "run_status": "completed",
+  "verdict": "pass",
+  "thresholds": [
+    {
+      "name": "p99_latency_ms",
+      "limit": 50,
+      "actual": 1.806,
+      "status": "pass",
+      "reason": "",
+      "evidence": [
+        {
+          "file": "client/summary.json",
+          "pointer": "/overall/p99_ms",
+          "value": 1.806
+        }
+      ]
+    },
+    {
+      "name": "error_rate_percent",
+      "limit": 1.0,
+      "actual": 0.0531,
+      "status": "pass",
+      "reason": "",
+      "evidence": [
+        {
+          "file": "client/summary.json",
+          "pointer": "/overall/error_rate_percent",
+          "value": 0.0531
+        }
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "inconclusive",
+    "summary": "Inconclusive: no rule fired, and data was missing or conflicting for: Tablet hotspot / imbalance, Hot query.",
+    "candidates": [],
+    "rules": [
+      {
+        "id": "cpu-saturation",
+        "title": "CPU saturation",
+        "status": "not_fired",
+        "confidence": null,
+        "rationale": "Not observed: CPU use reached 85% during the fault window.",
+        "signals": [
+          {
+            "text": "CPU use reached 85% during the fault window",
+            "state": false,
+            "evidence": [
+              {
+                "file": "host/metrics.json",
+                "pointer": "/summary/perturb/cpu_percent",
+                "value": 12.955
+              }
+            ]
+          },
+          {
+            "text": "client p99 rose at least 1.5x from baseline to fault window",
+            "state": true,
+            "evidence": [
+              {
+                "file": "client/summary.json",
+                "pointer": "/phases/baseline/p99_ms",
+                "value": 1.991
+              },
+              {
+                "file": "client/summary.json",
+                "pointer": "/phases/perturb/p99_ms",
+                "value": 6.742
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "file": "host/metrics.json",
+            "pointer": "/summary/perturb/cpu_percent",
+            "value": 12.955
+          },
+          {
+            "file": "client/summary.json",
+            "pointer": "/phases/baseline/p99_ms",
+            "value": 1.991
+          },
+          {
+            "file": "client/summary.json",
+            "pointer": "/phases/perturb/p99_ms",
+            "value": 6.742
+          }
+        ]
+      },
+      {
+        "id": "memory-pressure",
+        "title": "Memory pressure",
+        "status": "not_fired",
+        "confidence": null,
+        "rationale": "Not observed: host available memory fell 15+ points, or below 10%.",
+        "signals": [
+          {
+            "text": "host available memory fell 15+ points, or below 10%",
+            "state": false,
+            "evidence": [
+              {
+                "file": "host/metrics.json",
+                "pointer": "/summary/baseline/memory_available_percent",
+                "value": 9.65
+              },
+              {
+                "file": "host/metrics.json",
+                "pointer": "/summary/perturb/memory_available_percent",
+                "value": 9.809
+              }
+            ]
+          },
+          {
+            "text": "client p99 rose at least 1.5x from baseline to fault window",
+            "state": true,
+            "evidence": [
+              {
+                "file": "client/summary.json",
+                "pointer": "/phases/baseline/p99_ms",
+                "value": 1.991
+              },
+              {
+                "file": "client/summary.json",
+                "pointer": "/phases/perturb/p99_ms",
+                "value": 6.742
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "file": "host/metrics.json",
+            "pointer": "/summary/baseline/memory_available_percent",
+            "value": 9.65
+          },
+          {
+            "file": "host/metrics.json",
+            "pointer": "/summary/perturb/memory_available_percent",
+            "value": 9.809
+          },
+          {
+            "file": "client/summary.json",
+            "pointer": "/phases/baseline/p99_ms",
+            "value": 1.991
+          },
+          {
+            "file": "client/summary.json",
+            "pointer": "/phases/perturb/p99_ms",
+            "value": 6.742
+          }
+        ]
+      },
+      {
+        "id": "wal-fsync-latency",
+        "title": "WAL / fsync latency",
+        "status": "not_fired",
+        "confidence": null,
+        "rationale": "Not observed: storage sync latency at least doubled, to 5 ms or more.",
+        "signals": [
+          {
+            "text": "storage sync latency at least doubled, to 5 ms or more",
+            "state": false,
+            "evidence": [
+              {
+                "file": "host/metrics.json",
+                "pointer": "/summary/baseline/write_await_ms",
+                "value": 3.463
+              },
+              {
+                "file": "host/metrics.json",
+                "pointer": "/summary/perturb/write_await_ms",
+                "value": 2.97
+              }
+            ]
+          },
+          {
+            "text": "client p99 rose at least 1.5x from baseline to fault window",
+            "state": true,
+            "evidence": [
+              {
+                "file": "client/summary.json",
+                "pointer": "/phases/baseline/p99_ms",
+                "value": 1.991
+              },
+              {
+                "file": "client/summary.json",
+                "pointer": "/phases/perturb/p99_ms",
+                "value": 6.742
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "file": "host/metrics.json",
+            "pointer": "/summary/baseline/write_await_ms",
+            "value": 3.463
+          },
+          {
+            "file": "host/metrics.json",
+            "pointer": "/summary/perturb/write_await_ms",
+            "value": 2.97
+          },
+          {
+            "file": "client/summary.json",
+            "pointer": "/phases/baseline/p99_ms",
+            "value": 1.991
+          },
+          {
+            "file": "client/summary.json",
+            "pointer": "/phases/perturb/p99_ms",
+            "value": 6.742
+          }
+        ]
+      },
+      {
+        "id": "tablet-hotspot",
+        "title": "Tablet hotspot / imbalance",
+        "status": "inconclusive",
+        "confidence": null,
+        "rationale": "Missing data: one node has at least 1.5x the mean operations; one node has at least 1.5x the mean tablet leaders.",
+        "signals": [
+          {
+            "text": "one node has at least 1.5x the mean operations",
+            "state": null,
+            "evidence": []
+          },
+          {
+            "text": "one node has at least 1.5x the mean tablet leaders",
+            "state": null,
+            "evidence": []
+          }
+        ],
+        "evidence": []
+      },
+      {
+        "id": "connection-overhead",
+        "title": "Connection overhead",
+        "status": "not_fired",
+        "confidence": null,
+        "rationale": "Not observed: connecting took at least half of client latency.",
+        "signals": [
+          {
+            "text": "connecting took at least half of client latency",
+            "state": false,
+            "evidence": [
+              {
+                "file": "client/summary.json",
+                "pointer": "/overall/connect_share",
+                "value": 0.0
+              }
+            ]
+          },
+          {
+            "text": "the workload reconnects for every operation",
+            "state": false,
+            "evidence": []
+          }
+        ],
+        "evidence": [
+          {
+            "file": "client/summary.json",
+            "pointer": "/overall/connect_share",
+            "value": 0.0
+          }
+        ]
+      },
+      {
+        "id": "hot-query",
+        "title": "Hot query",
+        "status": "inconclusive",
+        "confidence": null,
+        "rationale": "Missing data: one statement takes 60%+ of time and slowed 2x.",
+        "signals": [
+          {
+            "text": "one statement takes 60%+ of time and slowed 2x",
+            "state": null,
+            "evidence": []
+          }
+        ],
+        "evidence": []
+      }
+    ]
+  },
+  "metrics": {
+    "overall": {
+      "seconds": 85,
+      "attempts": 602327,
+      "errors": 320,
+      "throughput": 7083.09,
+      "error_rate_percent": 0.0531,
+      "p50_ms": 0.222,
+      "p95_ms": 0.648,
+      "p99_ms": 1.806,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 602327,
+          "errors": 320,
+          "throughput": 7082.44,
+          "error_rate_percent": 0.0531
+        }
+      }
+    },
+    "phases": {
+      "ramp": {
+        "seconds": 5,
+        "attempts": 56100,
+        "errors": 0,
+        "throughput": 11282.73,
+        "error_rate_percent": 0.0,
+        "p50_ms": 0.08,
+        "p95_ms": 0.244,
+        "p99_ms": 0.681,
+        "connect_share": 0.0,
+        "operations": {
+          "insert": {
+            "attempts": 56100,
+            "errors": 0,
+            "throughput": 11220.0,
+            "error_rate_percent": 0.0
+          }
+        }
+      },
+      "baseline": {
+        "seconds": 25,
+        "attempts": 214054,
+        "errors": 0,
+        "throughput": 8562.33,
+        "error_rate_percent": 0.0,
+        "p50_ms": 0.233,
+        "p95_ms": 0.681,
+        "p99_ms": 1.991,
+        "connect_share": 0.0,
+        "operations": {
+          "insert": {
+            "attempts": 214054,
+            "errors": 0,
+            "throughput": 8562.16,
+            "error_rate_percent": 0.0
+          }
+        }
+      },
+      "perturb": {
+        "seconds": 15,
+        "attempts": 948,
+        "errors": 300,
+        "throughput": 43.13,
+        "error_rate_percent": 31.6456,
+        "p50_ms": 0.182,
+        "p95_ms": 1.164,
+        "p99_ms": 6.742,
+        "connect_share": 0.0,
+        "operations": {
+          "insert": {
+            "attempts": 948,
+            "errors": 300,
+            "throughput": 43.2,
+            "error_rate_percent": 31.6456
+          }
+        }
+      },
+      "recover": {
+        "seconds": 45,
+        "attempts": 387325,
+        "errors": 20,
+        "throughput": 8607.93,
+        "error_rate_percent": 0.0052,
+        "p50_ms": 0.222,
+        "p95_ms": 0.617,
+        "p99_ms": 1.72,
+        "connect_share": 0.0,
+        "operations": {
+          "insert": {
+            "attempts": 387325,
+            "errors": 20,
+            "throughput": 8606.78,
+            "error_rate_percent": 0.0052
+          }
+        }
+      }
+    },
+    "recovery": {
+      "status": "recovered",
+      "seconds": 1
+    }
+  }
+}

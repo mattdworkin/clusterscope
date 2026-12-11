@@ -1,0 +1,37 @@
+# Real local PostgreSQL 16 lab for the quickstart. This is PostgreSQL, not YugabyteDB.
+#   make quickstart-docker     (or: scripts/quickstart.sh docker)
+#   docker compose down -v     removes the lab and its data
+#
+# The password is a throwaway lab password; never point this file at production.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: yugabyte
+      POSTGRES_DB: yugabyte
+      POSTGRES_PASSWORD: ${CLUSTERSCOPE_PG_PASSWORD:-clusterscope-lab}
+    ports:
+      - "127.0.0.1:5433:5432"   # loopback only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yugabyte -d yugabyte"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  clusterscope:
+    build: .
+    # Host networking so that 127.0.0.1:5433 in the scenario reaches the published port,
+    # and host metrics/loopback rules behave as on the host. Linux Docker Engine; on
+    # Docker Desktop, enable host networking or run ClusterScope with python3 instead.
+    network_mode: host
+    user: "${CLUSTERSCOPE_UID:-1000}:${CLUSTERSCOPE_GID:-1000}"
+    environment:
+      CLUSTERSCOPE_PG_PASSWORD: ${CLUSTERSCOPE_PG_PASSWORD:-clusterscope-lab}
+    volumes:
+      - ./examples:/work/examples:ro
+      - ./bundles:/work/bundles
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["run", "examples/quickstart.yaml"]
+    profiles: ["run"]           # started by `docker compose run`, not by `up`

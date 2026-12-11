@@ -1,0 +1,48 @@
+2026-12-11 10:04:32.956 UTC [10830] LOG:  received immediate shutdown request
+2026-12-11 10:04:32.975 UTC [10830] LOG:  database system is shut down
+2026-12-11 10:04:47.967 UTC [10935] LOG:  starting PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+2026-12-11 10:04:47.967 UTC [10935] LOG:  listening on IPv4 address "127.0.0.1", port 5433
+2026-12-11 10:04:47.970 UTC [10938] LOG:  database system was interrupted; last known up at 2026-12-11 10:04:02 UTC
+2026-12-11 10:04:48.024 UTC [10939] FATAL:  the database system is starting up
+2026-12-11 10:04:48.025 UTC [10940] FATAL:  the database system is starting up
+2026-12-11 10:04:48.025 UTC [10941] FATAL:  the database system is starting up
+2026-12-11 10:04:48.025 UTC [10942] FATAL:  the database system is starting up
+2026-12-11 10:04:48.026 UTC [10938] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-11 10:04:48.028 UTC [10938] LOG:  redo starts at 0/E7B7640
+2026-12-11 10:04:48.227 UTC [10943] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.227 UTC [10943] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.228 UTC [10944] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.228 UTC [10944] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.232 UTC [10945] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.232 UTC [10945] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.233 UTC [10946] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.233 UTC [10946] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.431 UTC [10947] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.431 UTC [10947] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.431 UTC [10948] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.431 UTC [10948] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.435 UTC [10949] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.435 UTC [10949] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.435 UTC [10950] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.435 UTC [10950] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.633 UTC [10951] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.633 UTC [10951] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.635 UTC [10952] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.635 UTC [10952] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.637 UTC [10953] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.637 UTC [10953] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.638 UTC [10954] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.638 UTC [10954] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.726 UTC [10938] LOG:  invalid record length at 0/141049A8: expected at least 24, got 0
+2026-12-11 10:04:48.726 UTC [10938] LOG:  redo done at 0/14104980 system usage: CPU: user: 0.48 s, system: 0.20 s, elapsed: 0.69 s
+2026-12-11 10:04:48.731 UTC [10936] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-11 10:04:48.835 UTC [10955] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.835 UTC [10955] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.839 UTC [10956] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.839 UTC [10956] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.840 UTC [10958] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.840 UTC [10958] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.841 UTC [10936] LOG:  checkpoint complete: wrote 8411 buffers (51.3%); 0 WAL file(s) added, 0 removed, 6 recycled; write=0.109 s, sync=0.001 s, total=0.111 s; sync files=8, longest=0.001 s, average=0.001 s; distance=91444 kB, estimate=91444 kB; lsn=0/141049A8, redo lsn=0/141049A8
+2026-12-11 10:04:48.842 UTC [10957] FATAL:  the database system is not yet accepting connections
+2026-12-11 10:04:48.842 UTC [10957] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-11 10:04:48.850 UTC [10935] LOG:  database system is ready to accept connections

@@ -1,0 +1,129 @@
+{
+  "simulated": false,
+  "data_source": "ysql",
+  "notice": "REAL SQL: latencies and errors come from PostgreSQL/YSQL statements executed by the built-in wire-protocol client. Snapshots and host metrics may still be unavailable or describe only the ClusterScope host.",
+  "phases": {
+    "ramp": {
+      "seconds": 5,
+      "attempts": 56100,
+      "errors": 0,
+      "throughput": 11282.73,
+      "error_rate_percent": 0.0,
+      "p50_ms": 0.08,
+      "p95_ms": 0.244,
+      "p99_ms": 0.681,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 56100,
+          "errors": 0,
+          "throughput": 11220.0,
+          "error_rate_percent": 0.0
+        }
+      }
+    },
+    "baseline": {
+      "seconds": 25,
+      "attempts": 214054,
+      "errors": 0,
+      "throughput": 8562.33,
+      "error_rate_percent": 0.0,
+      "p50_ms": 0.233,
+      "p95_ms": 0.681,
+      "p99_ms": 1.991,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 214054,
+          "errors": 0,
+          "throughput": 8562.16,
+          "error_rate_percent": 0.0
+        }
+      }
+    },
+    "perturb": {
+      "seconds": 15,
+      "attempts": 948,
+      "errors": 300,
+      "throughput": 43.13,
+      "error_rate_percent": 31.6456,
+      "p50_ms": 0.182,
+      "p95_ms": 1.164,
+      "p99_ms": 6.742,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 948,
+          "errors": 300,
+          "throughput": 43.2,
+          "error_rate_percent": 31.6456
+        }
+      }
+    },
+    "recover": {
+      "seconds": 45,
+      "attempts": 387325,
+      "errors": 20,
+      "throughput": 8607.93,
+      "error_rate_percent": 0.0052,
+      "p50_ms": 0.222,
+      "p95_ms": 0.617,
+      "p99_ms": 1.72,
+      "connect_share": 0.0,
+      "operations": {
+        "insert": {
+          "attempts": 387325,
+          "errors": 20,
+          "throughput": 8606.78,
+          "error_rate_percent": 0.0052
+        }
+      }
+    }
+  },
+  "overall": {
+    "seconds": 85,
+    "attempts": 602327,
+    "errors": 320,
+    "throughput": 7083.09,
+    "error_rate_percent": 0.0531,
+    "p50_ms": 0.222,
+    "p95_ms": 0.648,
+    "p99_ms": 1.806,
+    "connect_share": 0.0,
+    "operations": {
+      "insert": {
+        "attempts": 602327,
+        "errors": 320,
+        "throughput": 7082.44,
+        "error_rate_percent": 0.0531
+      }
+    }
+  },
+  "errors": [
+    {
+      "sqlstate": null,
+      "message": "cannot connect: Connection refused",
+      "count": 296
+    },
+    {
+      "sqlstate": "57P03",
+      "message": "the database system is not yet accepting connections",
+      "count": 16
+    },
+    {
+      "sqlstate": "57P03",
+      "message": "the database system is starting up",
+      "count": 4
+    },
+    {
+      "sqlstate": null,
+      "message": "connection failed: Connection reset by peer",
+      "count": 3
+    },
+    {
+      "sqlstate": null,
+      "message": "the server closed the connection",
+      "count": 1
+    }
+  ]
+}
