@@ -220,7 +220,7 @@ def _fault(record):
     rows = [["Type", escape(record["type"])], ["Outcome", _badge(record["status"])],
             ["Cleaned up", "yes" if record["cleaned_up"] else "<strong>NO</strong>"],
             ["Acted on", escape(record["scope"])],
-            ["Target node", f"node-{record['target_node']}"],
+            ["Target node", escape(f"node-{record['target_node']}")],
             ["Detail", escape(record["detail"] or "none")]]
     rows += [[escape(k.replace("_", " ")), escape(_num(v))] for k, v in measured.items()]
     return _table(["Field", "Value"], rows)
@@ -251,9 +251,10 @@ def render(manifest, analysis, data, host):
             [[escape(e["sqlstate"] or "–"), escape(e["message"]), _num(e["count"])]
              for e in data["errors"]])
     timeline = _table(["Phase", "Started", "Ended"],
-                      [[escape(p["name"]), p["started_at"], p["ended_at"]] for p in manifest["phases"]])
+                      [[escape(p["name"]), escape(p["started_at"]), escape(p["ended_at"])]
+                       for p in manifest["phases"]])
     raw = _table(["t", "Phase", "Success/s", "Errors", "p50 ms", "p95 ms", "p99 ms"],
-                 [[s["t"], s["phase"], s["throughput"], s["errors"], _num(s["p50_ms"]),
+                 [[s["t"], escape(s["phase"]), s["throughput"], s["errors"], _num(s["p50_ms"]),
                    _num(s["p95_ms"]), _num(s["p99_ms"])] for s in data["samples"]])
     # "<" is escaped so that no value can close the script element.
     embedded = json.dumps({"simulated": simulated, "notice": manifest["notice"], "charts": charts,

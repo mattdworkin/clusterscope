@@ -195,6 +195,26 @@ class ReportTests(unittest.TestCase):
         embedded = re.search(r'id="run-data">(.*?)</script>', html, re.S).group(1)
         self.assertEqual(json.loads(embedded)["notice"], "</script><b>x")
 
+    def test_escapes_sample_phase_timestamps_and_target_node(self):
+        # Every other value interpolated into the report is escaped; these three
+        # were not, so a hostile phase, timestamp or target node broke out of
+        # its table cell as raw HTML.
+        hostile = "</td><script>alert(1)</script>"
+        data = evidence(snapshot(memory_used_percent=88))
+        data["samples"] = [{"t": 0, "phase": hostile, "throughput": 100, "errors": 0,
+                            "p50_ms": 3.0, "p95_ms": 8.0, "p99_ms": 12.0}]
+        fault = {"type": "memory-pressure", "target_node": hostile, "scope": "x",
+                 "status": "completed", "executed": True, "cleaned_up": True,
+                 "detail": "", "measurements": {}}
+        data["fault"] = fault
+        manifest = {"run_id": "r1", "status": "completed", "error": None, "simulated": True,
+                    "notice": analyzer.SIMULATED_NOTICE, "scenario": data["scenario"],
+                    "fault": fault,
+                    "phases": [{"name": "baseline", "started_at": hostile, "ended_at": "b"}]}
+        html = report.render(manifest, analyzer.analyze(data), data, {"samples": []})
+        self.assertNotIn("<script>alert", html)
+        self.assertIn("&lt;script&gt;alert", html)
+
 
 class CompareTests(unittest.TestCase):
     def setUp(self):
