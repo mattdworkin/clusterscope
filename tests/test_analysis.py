@@ -269,6 +269,39 @@ class CompareTests(unittest.TestCase):
         result, _ = self.statuses(path)
         self.assertTrue(any("checksum mismatch" in w for w in result["warnings"]))
 
+    def test_malformed_bundles_raise_compare_error(self):
+        # A hand-edited bundle must be a clean CompareError, not a traceback
+        # from deep in compare() — and a NaN metric (json.loads accepts the
+        # literal) must not sail through as verdict "ok", since every
+        # regression comparison against NaN is False.
+        def raw(analysis_text, **manifest_changes):
+            made = Bundle(self.out, "run")
+            made.write_text("analysis.json", analysis_text)
+            manifest = {"run_id": made.run_id, "status": "completed", "simulated": True,
+                        "data_source": "simulated", "scenario": spec(),
+                        "fault": {"executed": True}}
+            manifest.update(manifest_changes)
+            made.seal(manifest)
+            return made.path
+
+        good = json.dumps({"metrics": {"overall": stats(),
+                                       "recovery": {"status": "recovered", "seconds": 3}}})
+        bad_bundles = [
+            raw('{"metrics": {"overall": {"throughput": NaN, "p99_ms": 10,'
+                ' "error_rate_percent": 0},'
+                ' "recovery": {"status": "recovered", "seconds": 3}}}'),
+            raw(json.dumps({"metrics": {"overall": stats(throughput="1000"),
+                                        "recovery": {"status": "recovered", "seconds": 3}}})),
+            raw(json.dumps({"metrics": {"overall": stats(),
+                                        "recovery": {"status": "recovered"}}})),
+            raw(good, simulated=None),
+            raw(good, fault="memory-pressure"),
+            raw(good, scenario={"workload": {}, "fault": {}}),
+        ]
+        for bad in bad_bundles:
+            with self.assertRaises(compare.CompareError):
+                compare.compare(self.bundle(), bad)
+
 
 if __name__ == "__main__":
     unittest.main()

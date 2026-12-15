@@ -1,6 +1,7 @@
 """Compare two evidence bundles: A is the reference, B the candidate."""
 
 import json
+import math
 from pathlib import Path
 
 from . import bundle
@@ -16,7 +17,33 @@ def _load(path):
         analysis = json.loads((Path(path) / "analysis.json").read_text(encoding="utf-8"))
         overall, recovery = analysis["metrics"]["overall"] or {}, analysis["metrics"]["recovery"]
         values = {key: overall.get(key) for key in ("throughput", "p99_ms", "error_rate_percent")}
-        manifest["scenario"]["workload"], manifest["status"], manifest["data_source"]
+        # Validate everything compare() dereferences, so a malformed or
+        # hand-edited bundle is a CompareError (clean CLI exit), not a
+        # KeyError/TypeError traceback partway through. Numbers must be
+        # finite: json.loads accepts NaN/Infinity literals, and every
+        # regression comparison against NaN is False, so a NaN metric
+        # would otherwise report verdict "ok".
+        def number(value):
+            return value is None or (isinstance(value, (int, float))
+                                     and not isinstance(value, bool)
+                                     and math.isfinite(value))
+
+        if not all(number(value) for value in values.values()):
+            raise ValueError("overall metrics must be finite numbers or null")
+        if not isinstance(recovery, dict) or not isinstance(recovery.get("status"), str) \
+                or not number(recovery.get("seconds")) or "seconds" not in recovery:
+            raise ValueError("recovery must have a status and finite-or-null seconds")
+        if not isinstance(manifest, dict) \
+                or not all(isinstance(manifest.get(key), str)
+                           for key in ("run_id", "status", "data_source")) \
+                or not isinstance(manifest.get("simulated"), bool) \
+                or not isinstance(manifest.get("scenario"), dict) \
+                or not all(section in manifest["scenario"]
+                           for section in ("workload", "fault", "cluster")) \
+                or not (manifest.get("fault") is None
+                        or (isinstance(manifest["fault"], dict)
+                            and "executed" in manifest["fault"])):
+            raise ValueError("manifest is missing fields compare needs")
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         raise CompareError(f"{path} is not a readable ClusterScope bundle "
                            f"({type(exc).__name__})") from None
