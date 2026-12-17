@@ -62,6 +62,18 @@ def _delta(name, a, b, unit, regressed, limit):
 
 
 def compare(path_a, path_b, throughput_drop=10.0, p99_rise=20.0, error_rise=0.5, recovery_rise=2.0):
+    # Limits come from CLI floats, which accept nan/inf and negatives.
+    # A NaN or infinite limit makes every regression comparison False,
+    # so a real regression would report verdict "ok"; a negative limit
+    # flags even an improvement. Reject them up front (the CLI turns
+    # CompareError into exit 2). Zero is meaningful: any worsening counts.
+    for flag, limit in (("--max-throughput-drop", throughput_drop),
+                        ("--max-p99-rise", p99_rise),
+                        ("--max-error-rise", error_rise),
+                        ("--max-recovery-rise", recovery_rise)):
+        if isinstance(limit, bool) or not isinstance(limit, (int, float)) \
+                or not math.isfinite(limit) or limit < 0:
+            raise CompareError(f"{flag} must be a finite number >= 0, got {limit!r}")
     man_a, a, rec_a = _load(path_a)
     man_b, b, rec_b = _load(path_b)
 

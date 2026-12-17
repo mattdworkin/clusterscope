@@ -269,6 +269,21 @@ class CompareTests(unittest.TestCase):
         result, _ = self.statuses(path)
         self.assertTrue(any("checksum mismatch" in w for w in result["warnings"]))
 
+    def test_invalid_limits_raise_compare_error(self):
+        # CLI floats accept nan/inf/negatives: a NaN or infinite limit
+        # would let a real regression verdict "ok" (every comparison
+        # against NaN is False), and a negative limit flags improvements.
+        a, regressed = self.bundle(), self.bundle(p99=15.0, throughput=800.0,
+                                                  errors=2.0, recovery=9)
+        defaults = [10.0, 20.0, 0.5, 2.0]
+        for index in range(len(defaults)):
+            for bad in (float("nan"), float("inf"), -1.0, "10", True, None):
+                limits = list(defaults); limits[index] = bad
+                with self.assertRaises(compare.CompareError):
+                    compare.compare(a, regressed, *limits)
+        # Zero limits are valid: identical bundles still pass.
+        self.assertEqual(compare.compare(a, self.bundle(), 0, 0, 0, 0)["verdict"], "ok")
+
     def test_malformed_bundles_raise_compare_error(self):
         # A hand-edited bundle must be a clean CompareError, not a traceback
         # from deep in compare() — and a NaN metric (json.loads accepts the
