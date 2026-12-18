@@ -28,10 +28,23 @@ def _load(path):
                                      and not isinstance(value, bool)
                                      and math.isfinite(value))
 
-        if not all(number(value) for value in values.values()):
-            raise ValueError("overall metrics must be finite numbers or null")
+        # Finite is not enough: a negative throughput/p99 or an error
+        # rate outside 0-100 is not a measurement, and comparing against
+        # one can verdict a nonsense bundle "ok" (e.g. p99 of -5 reads
+        # as an improvement). Ranges match what the analyzer can emit.
+        ranges = {"throughput": (0, None), "p99_ms": (0, None),
+                  "error_rate_percent": (0, 100)}
+        if not all(number(value) and (value is None or
+                   ranges[key][0] <= value and
+                   (ranges[key][1] is None or value <= ranges[key][1]))
+                   for key, value in values.items()):
+            raise ValueError("overall metrics must be finite numbers in "
+                             "range (throughput/p99 >= 0, error rate "
+                             "0-100) or null")
         if not isinstance(recovery, dict) or not isinstance(recovery.get("status"), str) \
-                or not number(recovery.get("seconds")) or "seconds" not in recovery:
+                or not number(recovery.get("seconds")) or "seconds" not in recovery \
+                or (recovery.get("seconds") is not None
+                    and recovery["seconds"] < 0):
             raise ValueError("recovery must have a status and finite-or-null seconds")
         if not isinstance(manifest, dict) \
                 or not all(isinstance(manifest.get(key), str)

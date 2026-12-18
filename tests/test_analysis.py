@@ -312,6 +312,14 @@ class CompareTests(unittest.TestCase):
             raw(good, simulated=None),
             raw(good, fault="memory-pressure"),
             raw(good, scenario={"workload": {}, "fault": {}}),
+            # Finite but impossible measurements: negative throughput/
+            # p99/recovery or an error rate outside 0-100 must not
+            # compare as an improvement (verdict "ok").
+            self.bundle(throughput=-1.0),
+            self.bundle(p99=-5.0),
+            self.bundle(errors=101.0),
+            self.bundle(errors=-0.1),
+            self.bundle(recovery=-1),
         ]
         for bad in bad_bundles:
             with self.assertRaises(compare.CompareError):
