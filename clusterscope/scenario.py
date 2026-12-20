@@ -164,7 +164,7 @@ def validate(raw):
         "capture": {
             "snapshots": check.flag_or_list(sections["capture"], "snapshots", SNAPSHOT_PHASES, True),
             "host_metrics": check.flag_or_list(sections["capture"], "host_metrics", HOST_GROUPS, True),
-            "stack_sampling": sections["capture"].get("stack_sampling") or False,
+            "stack_sampling": sections["capture"].get("stack_sampling"),
         },
         "thresholds": {
             "p99_latency_ms": check.number("thresholds", sections["thresholds"],
@@ -173,6 +173,8 @@ def validate(raw):
                                                "error_rate_percent", 0, 100, integer=False),
         },
     }
+    if result["capture"]["stack_sampling"] is None:
+        result["capture"]["stack_sampling"] = False
     if not isinstance(result["capture"]["stack_sampling"], bool):
         check.error("capture.stack_sampling", "expected true or false")
     total = result["workload"]["duration"]
@@ -207,7 +209,7 @@ def _cluster(check, data):
     if version is not None and not isinstance(version, str):
         # 2.20 would silently become 2.2 and falsify the evidence.
         check.error("cluster.version", 'must be a quoted string, such as "2.20"')
-    elif version and not re.fullmatch(r"[\w.+-]{1,64}", version):
+    elif version is not None and not re.fullmatch(r"[\w.+-]{1,64}", version):
         check.error("cluster.version", "contains unexpected characters")
     text = {}
     for key in ("user", "database", "profile", "sslrootcert"):

@@ -70,6 +70,14 @@ class ScenarioTests(unittest.TestCase):
     def test_unquoted_version(self):
         self.rejected("quoted string", cluster={"version": 2.2})
 
+    def test_empty_version_and_non_bool_stack_sampling(self):
+        self.rejected("cluster.version", cluster={"version": ""})
+        for bad in (0, 1, "", []):
+            with self.subTest(bad):
+                self.rejected("capture.stack_sampling", capture={"stack_sampling": bad})
+        self.assertFalse(spec(capture={"stack_sampling": None})["capture"]["stack_sampling"])
+        self.assertTrue(spec(capture={"stack_sampling": True})["capture"]["stack_sampling"])
+
     def test_credentials_are_refused_and_not_echoed(self):
         error = self.rejected("cluster.password: unknown key", cluster={"password": "hunter2"})
         self.assertNotIn("hunter2", str(error))
