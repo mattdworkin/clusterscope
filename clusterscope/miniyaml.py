@@ -6,6 +6,7 @@ scalars, int/float/bool/null/string scalars, quotes and comments. Anything else
 than a guess.
 """
 
+import math
 import re
 
 
@@ -108,9 +109,17 @@ def parse_scalar(text, line=None):
     if text.lower() in ("true", "false"):
         return text.lower() == "true"
     if _INT.fullmatch(text):
-        return int(text)
+        try:
+            return int(text)
+        except ValueError:
+            # Python caps int string conversion (4300 digits by default);
+            # surface that as a YAML error, not a bare ValueError traceback.
+            raise YamlError("integer literal is too large", line) from None
     if _FLOAT.fullmatch(text):
-        return float(text)
+        value = float(text)
+        if not math.isfinite(value):
+            raise YamlError("number literal is out of range", line)
+        return value
     if ": " in text:
         raise YamlError("unexpected ': ' in unquoted value (quote it)", line)
     return text

@@ -32,6 +32,16 @@ class ParseTests(unittest.TestCase):
                 loads(text)
             self.assertIn("line 2", str(caught.exception))
 
+    def test_oversized_numbers_are_yaml_errors(self):
+        # A >4300-digit int trips Python's conversion cap and 1e999
+        # overflows to inf; both must surface as YamlError with a line
+        # number so scenario loading reports them instead of crashing
+        # or storing a non-finite value.
+        for text in ("a: " + "9" * 5000, "a: 1e999", "a: -1e999"):
+            with self.subTest(text[:12]), self.assertRaises(YamlError) as caught:
+                loads(text)
+            self.assertIn("line 1", str(caught.exception))
+
     def test_inconsistent_dedent(self):
         with self.assertRaises(YamlError):
             loads("a:\n    b: 1\n  c: 2\n")
