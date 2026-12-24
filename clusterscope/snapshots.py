@@ -1,6 +1,7 @@
 """Cluster snapshots: modelled when simulating, yb-master's HTTP API when attached."""
 
 import json
+import math
 import urllib.request
 from http.client import HTTPException
 
@@ -27,13 +28,24 @@ def normalize_tablet_servers(payload):
         for name, info in (group.items() if isinstance(group, dict) else ()):
             if not isinstance(info, dict):
                 continue
+            # The payload is whatever a remote HTTP API returned, and
+            # json.loads accepts NaN/Infinity literals. A non-finite or
+            # boolean rate would poison ops_per_sec (and crash the
+            # bundle's allow_nan=False JSON write), so only finite,
+            # non-negative numbers count; absent/garbage stays None.
             rates = [info[k] for k in ("read_ops_per_sec", "write_ops_per_sec")
-                     if isinstance(info.get(k), (int, float))]
+                     if isinstance(info.get(k), (int, float))
+                     and not isinstance(info.get(k), bool)
+                     and math.isfinite(info[k]) and info[k] >= 0]
+            leaders = info.get("user_tablets_leaders")
+            if not (isinstance(leaders, int) and not isinstance(leaders, bool)
+                    and leaders >= 0):
+                leaders = None
             nodes.append({
                 "name": name,
                 "alive": info["status"] == "ALIVE" if "status" in info else None,
                 "cpu_percent": None, "memory_used_percent": None, "fsync_avg_ms": None,
-                "tablet_leaders": info.get("user_tablets_leaders"),
+                "tablet_leaders": leaders,
                 "ops_per_sec": round(sum(rates), 2) if rates else None,
             })
     return nodes
