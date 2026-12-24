@@ -9,6 +9,7 @@ import json
 import os
 import shlex
 import shutil
+import signal
 import subprocess
 import sys
 import threading
@@ -220,11 +221,25 @@ class NodeStop(Fault):
                 self.record["status"] = "failed"
                 self.note(f"the declared stop command exited {code}")
 
+    @staticmethod
+    def _kill_tree(process):
+        # Commands run in their own session (see _run), so the leader's pid
+        # is the process-group id. Killing only the leader would leave a
+        # wrapper script's children alive to act after the start command
+        # has run, while cleanup still reported success.
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except (AttributeError, OSError):  # no process groups, or already gone
+            try:
+                process.kill()
+            except OSError:
+                pass
+
     def _end(self):
         if not self.stopper:
             return
         if self.stopper.poll() is None:
-            self.stopper.kill()
+            self._kill_tree(self.stopper)
             self.stopper.wait()
         # Always start again, even if stopping failed: it may have half worked.
         try:
@@ -240,7 +255,7 @@ class NodeStop(Fault):
         try:
             code = self.starter.wait(COMMAND_TIMEOUT_SECONDS)
         except subprocess.TimeoutExpired:
-            self.starter.kill()
+            self._kill_tree(self.starter)
             self.starter.wait()
             self.note("START COMMAND TIMED OUT; the node may still be down")
             return False
