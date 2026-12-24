@@ -75,13 +75,17 @@ class HostSampler(threading.Thread):
         result = {"cpu_percent": None}
         if match:
             ticks = [int(x) for x in match.group(1).split()[:8]]
-            idle, total = ticks[3] + ticks[4], sum(ticks)
-            if self._cpu and total > self._cpu[1]:
-                result["cpu_percent"] = round(
-                    100 * (1 - (idle - self._cpu[0]) / (total - self._cpu[1])), 2)
-            self._cpu = (idle, total)
-        load = _read(PROC / "loadavg")
-        result["load1"] = float(load.split()[0]) if load else None
+            if len(ticks) >= 5:  # a truncated read degrades to None, not a crash
+                idle, total = ticks[3] + ticks[4], sum(ticks)
+                if self._cpu and total > self._cpu[1]:
+                    result["cpu_percent"] = round(
+                        100 * (1 - (idle - self._cpu[0]) / (total - self._cpu[1])), 2)
+                self._cpu = (idle, total)
+        load = (_read(PROC / "loadavg") or "").split()
+        try:
+            result["load1"] = float(load[0]) if load else None
+        except ValueError:
+            result["load1"] = None
         return result
 
     def _memory_metrics(self):
@@ -101,7 +105,8 @@ class HostSampler(threading.Thread):
         result = {"write_await_ms": None}
         if text:
             rows = [r.split() for r in text.splitlines()]
-            rows = [r for r in rows if len(r) > 10 and _DISK.match(r[2])]
+            rows = [r for r in rows if len(r) > 10 and _DISK.match(r[2])
+                    and r[7].isdigit() and r[10].isdigit()]
             writes, busy = sum(int(r[7]) for r in rows), sum(int(r[10]) for r in rows)
             if self._disk and writes > self._disk[0]:
                 result["write_await_ms"] = round(
