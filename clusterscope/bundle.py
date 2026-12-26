@@ -94,7 +94,16 @@ def verify(path):
     for name, digest in expected.items():
         if name not in present:
             problems.append(f"missing file: {name}")
-        elif sha256(root / name) != digest:
+            continue
+        try:
+            actual = sha256(root / name)
+        except OSError as exc:
+            # Listed a moment ago but unreadable now (permissions, a race
+            # with deletion, an I/O error): that is an integrity problem
+            # to report, not a traceback out of verify/compare.
+            problems.append(f"unreadable file: {name} ({type(exc).__name__})")
+            continue
+        if actual != digest:
             problems.append(f"checksum mismatch: {name}")
     problems += [f"file not in manifest: {name}" for name in sorted(present - set(expected))]
     return problems
